@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎬 LuckFlix
 
-## Getting Started
+> Seu cinema. Sua história. Seu LuckFlix.
 
-First, run the development server:
+## 🍿 Sobre o projeto
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+O **LuckFlix** é um diário cinéfilo digital criado para transformar a maneira como você acompanha sua jornada pelo universo dos filmes e séries.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A proposta é reunir seu histórico audiovisual em um único lugar, permitindo registrar títulos assistidos, acompanhar reassistidas, descobrir hábitos de consumo e explorar novas histórias por meio de recomendações personalizadas.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Mais do que assistir, é colecionar histórias.**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ✨ Funcionalidades e objetivos
 
-## Learn More
+- 🎥 Diário pessoal de filmes e séries.
+- 🔁 Registro de visualizações e reassistidas.
+- 📅 Histórico de conteúdos assistidos.
+- 📊 Estatísticas e hábitos cinematográficos.
+- ❤️ Favoritos e listas pessoais.
+- 🔍 Integração com o TMDB para metadados e capas.
+- 📥 Importação de históricos e catálogos.
+- 🍿 Integração prevista com o histórico da Netflix.
+- 👤 Login individual e experiências personalizadas.
+- 🧠 Recomendações baseadas no histórico de cada usuário.
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Tecnologias
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![TMDB](https://img.shields.io/badge/TMDB-01B4E4?logo=themoviedatabase&logoColor=white)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Roadmap
 
-## Deploy on Vercel
+- Evolução do catálogo e das importações.
+- Aperfeiçoamento da identificação de filmes, séries e episódios.
+- Integração com históricos de plataformas de streaming.
+- Evolução dos perfis e das recomendações individuais.
+- Migração para banco de dados persistente em nuvem.
+- Publicação na Vercel.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📌 Status
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Projeto em desenvolvimento contínuo. As funcionalidades descritas incluem recursos atuais e planejados.
+
+## 🔒 Privacidade
+
+Históricos pessoais, credenciais, chaves de API e bancos de dados locais não devem ser publicados no repositório.
+
+O LuckFlix é um projeto independente, sem afiliação oficial com a Netflix ou o TMDB.
+
+## 👨‍💻 Desenvolvimento
+
+Desenvolvido por [iamlucck](https://github.com/iamlucck).
+
+---
+
+**LuckFlix — Cada filme, uma memória. Cada história, uma jornada.**
