@@ -1,0 +1,4 @@
+LuckFlix 0.4.1 — Studio Edition
+Extraia na raiz do projeto, substituindo app/page.tsx e app/luckflix.css.
+Nao altera banco, API ou dependencias.
+Execute npm run dev -- --port 3001 --hostname 127.0.0.1

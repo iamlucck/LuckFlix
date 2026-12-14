@@ -1,0 +1,3 @@
+LuckFlix 0.4.2 - Refined Edition
+Extraia na raiz do projeto após backup dos dois arquivos app.
+Alterações visuais e número da versão. Sem migrations ou dependências.

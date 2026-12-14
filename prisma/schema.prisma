@@ -1,0 +1,198 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// LUCKFLIX - DATABASE SCHEMA V1.0
+// ==========================================
+
+enum TitleType {
+  MOVIE
+  SERIES
+}
+
+enum WatchStatus {
+  PLAN_TO_WATCH
+  WATCHING
+  WATCHED
+  ON_HOLD
+  DROPPED
+}
+
+enum PlatformType {
+  STREAMING
+  CINEMA
+  TV
+  PHYSICAL_MEDIA
+  OTHER
+}
+
+enum DatePrecision {
+  EXACT
+  MONTH
+  YEAR
+  UNKNOWN
+}
+
+// ==========================================
+// FILMES E SERIES
+// ==========================================
+
+model Title {
+  id           Int         @id @default(autoincrement())
+  tmdbId       Int?
+  name         String
+  originalName String?
+  type         TitleType
+  releaseYear  Int?
+  synopsis     String?
+  posterPath   String?
+  backdropPath String?
+  runtime      Int?
+  status       WatchStatus @default(PLAN_TO_WATCH)
+  favorite     Boolean     @default(false)
+
+  watchHistory WatchHistory[]
+  rating       Rating?
+  seasons      Season[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tmdbId, type])
+  @@index([name])
+  @@index([type])
+  @@index([status])
+}
+
+// ==========================================
+// PLATAFORMAS
+// ==========================================
+
+model Platform {
+  id      Int          @id @default(autoincrement())
+  name    String       @unique
+  type    PlatformType
+  logoUrl String?
+  website String?
+  active  Boolean      @default(true)
+
+  watchHistory   WatchHistory[]
+  episodeWatches EpisodeWatch[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// HISTORICO DE VISUALIZACOES
+// ==========================================
+
+model WatchHistory {
+  id            Int           @id @default(autoincrement())
+  titleId       Int
+  platformId    Int?
+  watchedAt     DateTime?
+  datePrecision DatePrecision @default(UNKNOWN)
+  location      String?
+  notes         String?
+
+  title    Title     @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  platform Platform? @relation(fields: [platformId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([titleId, watchedAt])
+  @@index([platformId])
+}
+
+// ==========================================
+// AVALIACOES PESSOAIS
+// ==========================================
+
+model Rating {
+  id      Int     @id @default(autoincrement())
+  titleId Int     @unique
+  score   Float
+  review  String?
+
+  title Title @relation(fields: [titleId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// TEMPORADAS
+// ==========================================
+
+model Season {
+  id          Int     @id @default(autoincrement())
+  titleId     Int
+  tmdbId      Int?
+  number      Int
+  name        String?
+  synopsis    String?
+  posterPath  String?
+  releaseYear Int?
+
+  title    Title     @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  episodes Episode[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([titleId, number])
+}
+
+// ==========================================
+// EPISODIOS
+// ==========================================
+
+model Episode {
+  id        Int       @id @default(autoincrement())
+  seasonId  Int
+  tmdbId    Int?
+  number    Int
+  name      String?
+  synopsis  String?
+  runtime   Int?
+  airDate   DateTime?
+  stillPath String?
+
+  season       Season         @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  watchHistory EpisodeWatch[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([seasonId, number])
+}
+
+// ==========================================
+// HISTORICO DE EPISODIOS ASSISTIDOS
+// ==========================================
+
+model EpisodeWatch {
+  id            Int           @id @default(autoincrement())
+  episodeId     Int
+  platformId    Int?
+  watchedAt     DateTime?
+  datePrecision DatePrecision @default(UNKNOWN)
+  notes         String?
+
+  episode  Episode   @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  platform Platform? @relation(fields: [platformId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([episodeId, watchedAt])
+  @@index([platformId])
+}

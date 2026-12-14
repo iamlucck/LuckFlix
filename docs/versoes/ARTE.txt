@@ -1,0 +1,4 @@
+Extraia na raiz A:\Projetos\luckflix.
+Arte original: public/branding/luckflix-oficial.webp
+URL local: /branding/luckflix-oficial.webp
+Este pacote nao modifica a interface nem o banco de dados.

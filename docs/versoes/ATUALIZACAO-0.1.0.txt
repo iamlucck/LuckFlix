@@ -1,0 +1,7 @@
+LuckFlix - Atualização 0.1.0
+Extraia na raiz A:\Projetos\luckflix. Faça backup de arquivos homônimos antes de substituir.
+No PowerShell, execute npm install zod e depois npm run dev -- --port 3001 --hostname 127.0.0.1.
+Acesse http://localhost:3001/api/titles. Esperado: [] se o catálogo estiver vazio.
+GET /api/titles, filtros search e type; POST /api/titles para cadastro.
+Não altera schema, banco, .env ou package.json diretamente.
+Código preparado para o schema da etapa 03; não compilado ou executado neste ambiente. Uso local, sem autenticação.
