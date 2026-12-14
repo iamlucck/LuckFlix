@@ -54,3 +54,13 @@ prisma/accounts/
 .env.*
 !.env.example
 .vercel/
+
+# Python
+__pycache__/
+*.pyc
+*.bak
+
+# Backups e credenciais
+.env.*
+*.db
+*.db-*

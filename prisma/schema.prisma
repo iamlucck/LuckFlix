@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 // ==========================================
@@ -195,4 +196,10 @@ model EpisodeWatch {
 
   @@index([episodeId, watchedAt])
   @@index([platformId])
+}
+
+model LuckFlixImportMemory {
+  key String @id
+  value String
+  @@map("luckfliximportmemory")
 }
