@@ -1,0 +1,8 @@
+# Turbo 4 — índices e cron condicional
+Pré-requisito: Turbo 3, backup atualizado e ambiente de homologação. Não substitui arquivos TS.
+1. Execute prisma/turbo-4.sql. Os índices podem bloquear gravações durante criação; escolha período sem importações.
+2. Confirme que o cron existente funciona e execute opcionalmente prisma/turbo-4-cron.sql. O script exige exatamente um job com nome luckflix-background-import e comando SELECT net.http_post(...). Caso contrário aborta sem alterar o job. Requer cron.alter_job e privilégios do administrador. O comando original (incluindo eventual segredo) fica em tabela restrita: não exporte nem compartilhe seu conteúdo; backups do banco também devem ser protegidos.
+3. Verifique sem expor segredo: SELECT jobid, jobname, schedule, active FROM cron.job WHERE jobname='luckflix-background-import';
+4. Com fila vazia, observe se não há novas chamadas do worker na Vercel. Com fila ativa, confirme avanço por pelo menos três ciclos. Teste pausa, retomada e dois usuários. O cron continua a cada minuto no Supabase, mas só dispara HTTP se houver job queued. Jobs queued inelegíveis ainda podem disparar HTTP. Não altera agendamento nem segredo.
+5. Se houver falha, execute prisma/turbo-4-rollback.sql para restaurar o comando original. Índices podem ser mantidos ou removidos separadamente.
+Não há gravações em lote nesta etapa: o importOne atual usa transações individuais e locks por título, com regras de merge. Alterar isso exige testes de integração e concorrência. Ganhos de índices dependem de EXPLAIN ANALYZE e volume. SQL não executado em banco real neste ambiente.

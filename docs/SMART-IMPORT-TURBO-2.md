@@ -1,0 +1,2 @@
+# Smart Import Turbo 2
+Requires Turbo 1 (included worker and header replacements). Retry ordering prioritizes items with fewer attempts, preventing a failing first item from blocking the next invocation. Existing retry ceiling and per-item account checks remain. Header measures completed plus failed items over intervals of at least 120 seconds; ETA is approximate and resets on job changes or pause. No new polling or SQL. Grouping and bulk writes are not included. Test build, pause/resume, duplicate prevention and real throughput before production rollout.
