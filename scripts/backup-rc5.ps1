@@ -18,23 +18,28 @@ foreach ($file in @('.env.postgres','.env')) {
     }
   }
 }
-$url = $connection['DIRECT_URL']
-if (-not $url) { $url = $env:DIRECT_URL }
-if (-not $url) { $url = $connection['DATABASE_URL'] }
-if (-not $url) { $url = $env:DATABASE_URL }
 $pg = @{}
-if ($url) {
-  try {
-    $uri = [Uri]$url
-    if ($uri.Scheme -notin @('postgres','postgresql') -or -not $uri.Host) { throw 'invalid' }
-    $parts = $uri.UserInfo.Split(@(':'),2)
-    if ($parts.Count -ne 2) { throw 'invalid' }
-    $pg = @{PGHOST=$uri.Host; PGPORT= $(if ($uri.Port -gt 0) {$uri.Port} else {5432}); PGUSER=[Uri]::UnescapeDataString($parts[0]); PGPASSWORD=[Uri]::UnescapeDataString($parts[1]); PGDATABASE=[Uri]::UnescapeDataString($uri.AbsolutePath.TrimStart('/'))}
-    if (-not $pg.PGUSER -or -not $pg.PGDATABASE -or -not $pg.PGPASSWORD) { throw 'invalid' }
-    if ($pg.PGPORT -eq 6543 -or $uri.Query -match '(?i)(?:[?&])pgbouncer=true(?:&|$)') { throw 'pooler' }
-  } catch { throw 'URL de backup invalida ou pooler de transacao. Use DIRECT_URL direta ou pooler de sessao (5432).' }
-} else {
-  foreach ($name in @('PGHOST','PGUSER','PGDATABASE')) { if (-not [Environment]::GetEnvironmentVariable($name)) { throw "Configure $name ou DIRECT_URL em .env.postgres" } }
+# Parse the authority separately, splitting at the last @ to tolerate raw @ in passwords.
+$pattern = '^(?i:postgres(?:ql)?)://(?<user>[^:]+):(?<pass>.*)@(?<host>\[[0-9a-fA-F:]+\]|[a-zA-Z0-9.-]+)(?::(?<port>[0-9]+))?/(?<db>[^/?#]+)(?:\?(?<query>[^#]*))?$'
+foreach ($key in @('DIRECT_URL','DATABASE_URL')) {
+  foreach ($url in @($connection[$key],[Environment]::GetEnvironmentVariable($key,'Process'))) {
+    if (-not $url) { continue }
+    $m = [regex]::Match($url.Trim(),$pattern)
+    if (-not $m.Success) { Write-Warning "$key : formato nao reconhecido."; continue }
+    $port = 5432
+    if ($m.Groups['port'].Success -and -not [int]::TryParse($m.Groups['port'].Value,[ref]$port)) { Write-Warning "$key : porta invalida."; continue }
+    if ($port -lt 1 -or $port -gt 65535) { Write-Warning "$key : porta invalida."; continue }
+    if ($port -eq 6543 -or $m.Groups['query'].Value -match '(?i)(?:^|&)pgbouncer=true(?:&|$)') { Write-Warning "$key : pooler de transacao ignorado."; continue }
+    $pg = @{PGHOST=$m.Groups['host'].Value.Trim('[',']'); PGPORT=$port; PGUSER=[Uri]::UnescapeDataString($m.Groups['user'].Value); PGPASSWORD=[Uri]::UnescapeDataString($m.Groups['pass'].Value); PGDATABASE=[Uri]::UnescapeDataString($m.Groups['db'].Value)}
+    if (-not $pg.PGUSER -or -not $pg.PGPASSWORD -or -not $pg.PGDATABASE) { $pg = @{}; continue }
+    Write-Output "Conexao selecionada: $key (porta $port)."
+    break
+  }
+  if ($pg.Count -gt 0) { break }
+}
+if ($pg.Count -eq 0) {
+  foreach ($name in @('PGHOST','PGUSER','PGDATABASE','PGPASSWORD')) { if (-not [Environment]::GetEnvironmentVariable($name)) { throw 'Nenhuma conexao de backup compativel encontrada. Confira DIRECT_URL ou variaveis PG.' } }
+  if ($env:PGPORT -eq '6543') { throw 'Pooler de transacao nao permitido.' }
 }
 
 function Invoke-Checked { param([string]$Command,[string[]]$Arguments) & $Command @Arguments; if ($LASTEXITCODE -ne 0) { throw "$Command falhou ($LASTEXITCODE)." } }
@@ -49,13 +54,17 @@ foreach ($key in $pg.Keys) { $previousPG[$key] = [Environment]::GetEnvironmentVa
 try {
   foreach ($key in $pg.Keys) { [Environment]::SetEnvironmentVariable($key,[string]$pg[$key],'Process') }
   $env:PGSSLMODE = 'require'
+  if (Get-Command psql -ErrorAction SilentlyContinue) {
+    Invoke-Checked -Command psql -Arguments @('-X','-w','-v','ON_ERROR_STOP=1','-c','SELECT 1') | Out-Null
+    Write-Output 'Conexao PostgreSQL validada.'
+  }
   Write-Output 'Configuracao PostgreSQL carregada. Iniciando verificacoes.'
   $dump = Join-Path $work 'database.dump'
   $bundle = Join-Path $work 'repository.bundle'
   $commit = Invoke-Checked -Command git -Arguments @('-C',$root,'rev-parse','HEAD')
   $dirty = @(Invoke-Checked -Command git -Arguments @('-C',$root,'status','--porcelain'))
   if ($dirty.Count -gt 0) { throw 'Repositorio com mudancas locais. Revise e registre as mudancas antes do backup.' }
-  Invoke-Checked -Command pg_dump -Arguments @('--format=custom','--no-owner','--no-acl',"--file=$dump")
+  Invoke-Checked -Command pg_dump -Arguments @('--no-password','--format=custom','--no-owner','--no-acl',"--file=$dump")
   Invoke-Checked -Command pg_restore -Arguments @('--list',$dump) | Out-Null
   Invoke-Checked -Command git -Arguments @('-C',$root,'bundle','create',$bundle,'--all')
   Invoke-Checked -Command git -Arguments @('-C',$root,'bundle','verify',$bundle) | Out-Null

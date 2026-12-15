@@ -21,3 +21,7 @@ Use uma pasta privada, preferencialmente em volume cifrado, fora do repositório
 ## Retenção e operação
 
 A recomendação é backup diário e antes de deploys/migrações; execução manual por padrão. Agendamento opcional via Agendador de Tarefas do Windows, com conta restrita e credenciais protegidas. O parâmetro RetentionDays apenas lista candidatos antigos; não apaga nada. Mantenha cópia cifrada independente e revise retenção e obrigações de privacidade antes de excluir. Em incidente, preserve evidências, interrompa mudanças e planeje recuperação com aprovação explícita. RPO/RTO ainda não medidos. Nenhuma restauração real foi validada nesta entrega.
+
+
+### RC5.2
+O script interpreta URLs PostgreSQL sem converter a URL completa para System.Uri. Prioriza DIRECT_URL, rejeita porta 6543 e pgbouncer=true, e tenta DATABASE_URL compativel. Se psql estiver disponivel, testa SELECT 1 antes do dump. A verificacao nao substitui um teste de restauracao. Nao altere credenciais para adaptar o script. Use armazenamento cifrado.
