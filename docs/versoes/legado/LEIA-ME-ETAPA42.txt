@@ -1,0 +1,4 @@
+LuckFlix 1.3 - Etapa 4.2 experimental (inclui interface 4.1)
+Base: Etapa 4.1 Unified Import Queue + Interface Fila.
+Pause filas e desative Cron antes de instalar. Faça backup. Execute background-41.sql se ainda não aplicado e depois background-42.sql. Compile npm run build, publique na main e reative Cron.
+Identificar títulos na nuvem consulta registros sem ID e salva sugestões no checkpoint para revisão manual. Não aprova nem importa automaticamente. Não resolve episódios ou aliases avançados nesta versão. Fila existente de importação preservada. Teste com lista pequena. Timeout de 5s e concorrência entre abas ainda exigem validação. Não use sincronização local simultânea.

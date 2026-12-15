@@ -1,0 +1,6 @@
+LuckFlix 1.3 — Etapa 4.1 (experimental)
+Desative o Cron e pause importações locais. Faça backup. Não use se houver filas antigas do servidor ativas: conclua e reconcilie essas filas primeiro.
+Execute prisma/background-41.sql no Supabase, extraia os arquivos, compile e publique na main. Reative o Cron após deploy Ready.
+Abra a importação salva, revise associações e clique Retomar restantes no servidor. Confirme a quantidade. O checkpoint é preservado e os estados são gravados pelo worker. A fila é exibida no painel e o checkpoint é recarregado ao finalizar. Durante fila ativa/pausada, o painel bloqueia novas importações e sincronização local neste navegador. Não use outras abas/versões antigas para editar a mesma lista. Filas criadas antes desta atualização não têm mapeamento de índices e não são reconciliadas automaticamente.
+Teste com lista pequena antes de usar 1150 registros. O timeout de 5s e o processamento real ainda precisam de validação. Não altera login ou layout.
+Próxima melhoria: Etapa 4.2 — Interface Mobile Fiel ao PC.
