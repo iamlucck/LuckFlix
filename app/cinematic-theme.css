@@ -41,3 +41,19 @@ html body { background:#0d0815; }
 .lf .lf-hero-controls .lf-hero-indicators button.active::after { background:#c084fc; box-shadow:0 0 7px #a855f7; }
 .lf .lf-hero-controls .lf-hero-indicators button:focus-visible { outline:2px solid #c084fc; outline-offset:1px; }
 @media(max-width:760px){ .lf .lf-hero .lf-hero-controls { gap:5px; } .lf .lf-hero-controls .lf-hero-indicators { gap:1px; } }
+/* 4.6.12: reserve a separate control row, overriding home-specific padding. */
+.lf .lf-main[data-section="Início"] .lf-hero { padding-bottom:18px; }
+.lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls { position:relative; inset:auto; align-self:flex-end; flex:0 0 auto; margin-top:12px; display:flex; justify-content:center; align-items:center; gap:8px; width:max-content; max-width:100%; padding:2px 6px; border-radius:24px; background:#100919c9; }
+.lf .lf-hero .lf-hero-controls>button { flex:0 0 36px; width:36px; height:36px; min-width:36px; min-height:36px; border-radius:50%; border:1px solid #79529a; background:#21152f; padding:0; display:grid; place-items:center; }
+.lf .lf-hero-controls>button svg { width:18px; height:18px; display:block; }
+.lf .lf-hero-controls .lf-hero-indicators { flex:0 1 auto; min-width:0; gap:0; }
+.lf .lf-hero-controls .lf-hero-indicators button { flex:0 1 18px; width:18px; height:36px; padding:0; }
+.lf .lf-hero-controls .lf-hero-indicators button::after { width:6px; height:6px; }
+.lf .lf-hero-controls .lf-hero-indicators button.active::after { width:8px; height:8px; }
+@media(max-width:760px){
+ .lf .lf-main[data-section="Início"] .lf-hero { padding-bottom:12px; }
+ .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls { align-self:center; margin-top:16px; gap:4px; padding:0 4px; }
+ .lf .lf-hero .lf-hero-controls>button { flex-basis:44px; width:44px; height:44px; min-width:44px; min-height:44px; background:transparent; border-color:transparent; }
+ .lf .lf-hero-controls>button svg { width:16px; height:16px; }
+ .lf .lf-hero-controls .lf-hero-indicators button { width:16px; flex-basis:16px; height:44px; }
+}
