@@ -1,0 +1,16 @@
+.lf-accountbar .lf-header-slot{gap:clamp(12px,2vw,32px);align-items:center;min-width:0}
+.lf-accountbar .lf-header-logo{padding:0 12px 0 4px;background:transparent;border:0;border-right:1px solid #b99ae526;border-radius:0;flex:none}
+.lf-accountbar .lf-header-logo img{width:104px;height:48px;object-fit:contain;mix-blend-mode:normal;display:block}
+.lf-accountbar .lf-header-activity{flex:0 1 auto;max-width:none;margin:0;background:transparent;border:0;padding:0;box-shadow:none}
+.lf-accountbar .lf-header-activity summary{gap:5px;padding:0}
+.lf-accountbar .lf-header-activity .lf-activity-metrics{display:flex;gap:clamp(12px,2vw,28px)}
+.lf-accountbar .lf-header-activity .lf-activity-metrics>div{display:grid;gap:0;text-align:center;line-height:1.2}
+.lf-accountbar .lf-header-activity strong{font-size:17px;color:#f2eaff}
+.lf-accountbar button.lf-header-queue{margin-left:auto;flex:0 1 290px;min-width:170px;display:grid;gap:4px;padding:7px 12px;background:#2a2038;border:1px solid #58416e;border-radius:10px;text-align:left;line-height:1.2;color:#e9dcff}
+.lf-hq-top,.lf-hq-bottom{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;white-space:nowrap}
+.lf-hq-top{color:#d5b9ff;font-weight:600}.lf-hq-bottom{color:#c3b6d3;font-size:10px}
+.lf-header-queue progress{width:100%;height:5px;display:block;appearance:none;border:0;border-radius:9px;background:#4b3a60;overflow:hidden;accent-color:#ae7df7}
+.lf-header-queue progress::-webkit-progress-bar{background:#4b3a60}.lf-header-queue progress::-webkit-progress-value{background:linear-gradient(90deg,#8052cc,#bd91ff);border-radius:9px}.lf-header-queue progress::-moz-progress-bar{background:#ae7df7}
+.lf-accountbar .lf-profile-trigger{background:#30223f;border:1px solid #58416e;border-radius:10px;box-shadow:none}
+.lf-main .lf-menu-search{display:flex!important;flex:initial;width:min(100%,680px);max-width:100%;margin:0 0 16px;box-sizing:border-box;grid-column:1/-1}
+@media(max-width:760px){.lf-accountbar .lf-header-slot{flex-wrap:wrap;gap:10px}.lf-accountbar button.lf-header-queue{flex:1 1 100%;margin-left:0}.lf-accountbar .lf-header-logo img{width:82px;height:42px}}
