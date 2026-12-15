@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 1.0.0-beta.1
+Padronização da identificação pública v1.0 Beta e versão técnica. Acesso antecipado por convite; sem alterações de funcionalidades, dependências ou SQL. Publicação e validações operacionais pendentes.
+
 ## 1.0.0-rc.6
 README institucional, identidade visual, badges, roadmap e checklist de lançamento. Sem alterações funcionais.
 

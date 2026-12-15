@@ -1,8 +1,8 @@
-# Checklist de lançamento — v1.0 Stable
+# Checklist de lançamento — Beta e futura Stable
 
-A RC6 organiza o repositório, mas não certifica a aplicação.
+A Beta é uma pré-versão para convidados, não uma certificação. Validar os controles essenciais antes de convidar novos usuários.
 
-- [ ] Compilar a RC6 e confirmar deploy na Vercel.
+- [ ] Compilar a Beta e confirmar deploy na Vercel.
 - [ ] Testar login, logout, recuperação operacional e troca de senha.
 - [ ] Testar isolamento entre duas contas e permissões administrativas, inclusive APIs e Supabase.
 - [ ] Validar convites: quota, expiração, uso único e concorrência.

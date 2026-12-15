@@ -59,7 +59,7 @@ flowchart LR
 
 Acesso gratuito, voluntário e por convite para maiores de 18 anos, sujeito aos [termos de uso](https://luck-flix.vercel.app/termos) e à [política de privacidade](https://luck-flix.vercel.app/privacidade). O selo Beta Tester reconhece participantes cadastrados por convite; não concede privilégios administrativos.
 
-O LuckFlix v1.0 Beta está em fase de acesso antecipado por convite. O versionamento técnico desta preparação é `1.0.0-rc.6`. A versão Stable depende das validações pendentes. Relate problemas pelo **Fale com Luck**, sem enviar senhas, tokens ou dados de terceiros.
+O LuckFlix v1.0 Beta está em fase de acesso antecipado por convite. O versionamento técnico desta Beta é `1.0.0-beta.1`. A versão Stable depende das validações pendentes. Relate problemas pelo **Fale com Luck**, sem enviar senhas, tokens ou dados de terceiros.
 
 ## Instalação local
 
@@ -86,6 +86,7 @@ Acesse `http://localhost:3001`. Para desenvolvimento, use `npm run dev`. Não ex
 | [Backup e recuperação](docs/BACKUP-RECOVERY.md) | Proteção e restauração |
 | [Manutenção](docs/MANUTENCAO.md) | Operação |
 | [Changelog](docs/CHANGELOG.md) | Evolução do projeto |
+| [Notas da Beta](docs/RELEASE-BETA.md) | Escopo e publicação da Beta |
 | [Checklist de lançamento](docs/RELEASE-CHECKLIST.md) | Critérios para Stable |
 
 ## Roadmap
@@ -96,7 +97,7 @@ Acesse `http://localhost:3001`. Para desenvolvimento, use `npm run dev`. Não ex
 - [x] RC4 — Documentação
 - [x] RC5 — Backup e recuperação (criação do backup confirmada; restauração pendente)
 - [x] RC6 — Apresentação e organização do GitHub
-- [ ] v1.0 Beta — validações com usuários convidados
+- [ ] v1.0 Beta — publicação e validações com usuários convidados
 - [ ] v1.0 Stable — após validações
 - [ ] Amigos — evolução futura
 - [ ] Avaliação de distribuição mobile nativa
