@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 1.0.0-rc.5
+Script integrado de backup, manifesto SHA-256 e guia de recuperação; restauração real pendente.
+
 ## 1.0.0-rc.4
 Documentação consolidada em português e versão interna atualizada. Sem mudanças de funcionalidade ou SQL.
 
@@ -16,4 +19,4 @@ Consolidação de versão e proteção de arquivos locais.
 LuckAdmin, feedback, ações e navegação mobile, convites, perfil, avatares e selos da comunidade. A base final contém as integrações até 5.6.11; testes funcionais ainda necessários.
 
 ## Próximos marcos
-RC5 backup/recuperação; RC6 organização Git; Stable somente após validação de lançamento.
+RC6 organização Git; Stable somente após validação de lançamento.

@@ -1,6 +1,6 @@
 # Manutenção e checklist de lançamento
 
-Antes de mudanças, registre o commit e faça backup PostgreSQL com `scripts/backup-55.ps1 -Destination <pasta-privada>` após configurar variáveis libpq autorizadas. O script valida o índice do dump e gera SHA256; isso não comprova restauração. Armazene cópias cifradas fora do repositório. Teste recuperação em banco isolado. Consulte backup-compliance-55.md. RC5 detalhará o procedimento definitivo.
+Antes de mudanças, registre o commit e faça backup PostgreSQL com `scripts/backup-55.ps1 -Destination <pasta-privada>` após configurar variáveis libpq autorizadas. O script valida o índice do dump e gera SHA256; isso não comprova restauração. Armazene cópias cifradas fora do repositório. Teste recuperação em banco isolado. Consulte backup-compliance-55.md. Para o procedimento RC5, consulte [BACKUP-RECOVERY](BACKUP-RECOVERY.md).
 
 Checklist pendente antes da Stable:
 - Build, lint, análise de tipos e deploy saudável.
