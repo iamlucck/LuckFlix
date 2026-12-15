@@ -1,7 +1,10 @@
-LuckFlix 1.0.0 RC1 — candidato parcial para testes.
-Pare o servidor e copie a pasta atual, incluindo banco e .env, para backup privado.
-Extraia este ZIP na raiz do projeto, substituindo arquivos. Nenhuma migration nova.
-Execute npm run dev -- --port 3001 --hostname 127.0.0.1
-Abra uma série cadastrada, sincronize temporadas e importe episódios de cada temporada.
-Registre episódio, reprise ou temporada completa. Os registros antigos são preservados.
-Ainda pendentes: autenticação, restauração integrada, filtros avançados, diário e estatísticas completas. Não validado em execução.
+LuckFlix 1.0.0-rc.1 — Early Access
+
+Base: RC Final enviada pelo desenvolvedor, com arquivos até 5.6.11.
+Este pacote altera somente metadados, documentação e exclusões Git.
+Nenhum SQL novo. Preserve .env, banco e migrations existentes.
+Confirme a execução dos SQL anteriores, especialmente invite-567.sql, profile-568.sql, avatar-569.sql e community-badges-5611.sql.
+Execute npm ci e npm run build.
+Valide login, isolamento de contas, importação, convites, perfil, avatares, selos, administração e mobile.
+Confirme backup e deploy Vercel antes de promover a 1.0.0.
+Sintaxe TypeScript verificada; build completo e testes de execução não realizados neste ambiente.
