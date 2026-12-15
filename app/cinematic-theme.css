@@ -57,3 +57,21 @@ html body { background:#0d0815; }
  .lf .lf-hero-controls>button svg { width:16px; height:16px; }
  .lf .lf-hero-controls .lf-hero-indicators button { width:16px; flex-basis:16px; height:44px; }
 }
+
+/* 4.6.13 — mobile title action popover */
+.lf-mobile-action-heading { display:none; }
+.lf .lf-title-actions-body>button.lf-primary>svg { width:18px; height:18px; flex-shrink:0; }
+.lf .lf-title-actions-body>button.lf-primary { display:flex; align-items:center; justify-content:center; gap:8px; }
+@media(max-width:760px){
+ .lf .lf-modal>.lf-title-actions .lf-title-actions-body { position:absolute; top:calc(100% + 8px); right:0; left:auto; width:min(258px,calc(100vw - 100px)); max-width:calc(100vw - 100px); padding:8px; border:1px solid #77539a; border-radius:14px; background:linear-gradient(150deg,#29183b,#171020); box-shadow:0 12px 32px #000a; max-height: min(65dvh,480px); overflow:auto; display:flex; flex-direction:column; gap:4px; box-sizing:border-box; }
+ .lf .lf-title-actions:not([open])>.lf-title-actions-body { display:none; }
+ .lf .lf-mobile-action-heading { display:block; padding:6px 9px 8px; color:#c6addf; font-size:10px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-bottom:1px solid #ffffff14; }
+ .lf .lf-modal .lf-title-actions-body>button.lf-primary,.lf .lf-modal .lf-title-actions-body .lf-actions>button { display:flex; align-items:center; justify-content:flex-start; gap:10px; width:100%; min-height:44px; padding:9px 10px; margin:0; border:1px solid transparent!important; border-radius:8px; background:transparent!important; color:#f5edff!important; box-shadow:none!important; text-align:left; font-size:13px; line-height:1.35; white-space:normal; }
+ .lf .lf-modal .lf-title-actions-body>button.lf-primary:first-of-type { background:#a855f71c!important; color:#e3c5ff!important; }
+ .lf .lf-modal .lf-title-actions-body>button.lf-primary>svg { color:#c084fc; }
+ .lf .lf-modal .lf-title-actions-body .lf-actions { display:flex; flex-direction:column; gap:3px; }
+ .lf .lf-modal .lf-title-actions-body .lf-actions>button.lf-remove-title { color:#fca5a5!important; }
+ .lf .lf-modal .lf-title-actions-body button:focus-visible { outline:2px solid #c084fc; outline-offset:-2px; }
+ .lf .lf-modal .lf-title-actions-body button:disabled { opacity:.5; }
+ .lf .lf-modal .lf-title-actions-body select { width:100%; min-height:44px; }
+}
