@@ -35,6 +35,7 @@ export async function POST(req:NextRequest){
    await tx.$executeRaw`DELETE FROM public.lfloginrate WHERE id=${'account-data:'+u.id}`;
    await tx.$executeRaw`DELETE FROM public.lfaccount WHERE id=${u.id} AND role='user'`;
    await tx.$executeRawUnsafe(`DROP SCHEMA "${schema}" CASCADE`);
+   await tx.$executeRaw`INSERT INTO public.lfaudit(actor,action,target) VALUES (NULL,'self-delete',NULL)`;
    return {deleted:true};
   },{timeout:60000});
   if('error' in result)return json({error:result.error},result.status);
