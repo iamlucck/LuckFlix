@@ -46,3 +46,24 @@
 .lf-import-simple .lf-import-optional[hidden]{display:none}
 .lf-import-simple .lf-import-setup h2{font-size:16px;margin:8px 0 12px}
 .lf-import-simple .lf-import-workspace{gap:12px}
+
+/* 4.5.6 — compact import setup, isolated from activity and guide */
+.lf-import-simple .lf-import-setup{padding:16px 20px;min-height:0}
+.lf-import-simple .lf-import-setup h2{font-size:14px;margin:0 0 10px;font-weight:600}
+.lf-import-simple .lf-import-setup .lf-provider-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.lf-import-simple .lf-import-setup .lf-provider-grid>button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;min-height:44px;height:auto;padding:8px 10px;border-radius:9px;min-width:0;background:#211b2c;border:1px solid #ffffff18}
+.lf-import-simple .lf-import-setup .lf-provider-grid>button[aria-pressed=true]{background:#39294d;border-color:#a481d2;box-shadow:inset 0 0 0 1px #a481d244}
+.lf-import-simple .lf-import-setup .lf-provider-grid>button:disabled{opacity:.65;cursor:not-allowed}
+.lf-import-simple .lf-import-setup .lf-provider-grid>button strong{font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+.lf-import-simple .lf-import-setup .lf-provider-mark{position:relative;display:grid;place-items:center;width:28px;height:28px;min-width:28px;flex:none;border-radius:6px;font-size:12px;overflow:hidden}
+.lf-import-simple .lf-import-setup .lf-provider-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.lf-import-simple .lf-import-setup .lf-upload{display:flex;flex-direction:column;gap:8px;margin:0}
+.lf-import-simple .lf-import-setup .lf-file-drop{order:-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px;border-radius:10px;background:#17131f;border:1px dashed #70588c}
+.lf-import-simple .lf-import-setup .lf-file-drop strong{font-size:13px;overflow-wrap:anywhere;min-width:0}
+.lf-import-simple .lf-import-setup .lf-file-drop small{font-size:11px;color:#bdb0ce}
+.lf-import-simple .lf-format-options{font-size:12px;color:#bdb0ce;padding:4px 0}
+.lf-import-simple .lf-format-options summary{cursor:pointer;width:fit-content}
+.lf-import-simple .lf-format-options p{margin:8px 0}
+.lf-import-simple .lf-import-setup button:focus-visible,.lf-import-simple .lf-file-drop:focus-within{outline:2px solid #bd99f4;outline-offset:2px}
+@media(max-width:1000px){.lf-import-simple .lf-import-setup .lf-provider-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.lf-import-simple .lf-import-setup{padding:12px}.lf-import-simple .lf-import-setup .lf-provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
