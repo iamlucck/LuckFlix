@@ -4,7 +4,7 @@ import { main, accountSchema } from '@/lib/prisma';
 const json=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export async function POST(req:NextRequest){
  try {
-  const u=await current(); if(!u||!await sameOrigin())return json({error:'Acesso negado'},403);
+  const u=await current(true); if(!u||!await sameOrigin())return json({error:'Acesso negado'},403);
   const b=await req.json(); if(!['export','delete'].includes(b.action)||typeof b.password!=='string'||b.password.length>256)return json({error:'Solicitação inválida'},400);
   const rate=await main.$queryRaw<{n:number}[]>`INSERT INTO public.lfloginrate(id,bucket,n) VALUES (${'account-data:'+u.id},${Math.floor(Date.now()/60000)},1) ON CONFLICT(id) DO UPDATE SET n=CASE WHEN lfloginrate.bucket=excluded.bucket THEN lfloginrate.n+1 ELSE 1 END,bucket=excluded.bucket RETURNING n`;
   if(rate[0].n>5)return json({error:'Aguarde um minuto antes de tentar novamente.'},429);
