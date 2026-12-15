@@ -1,0 +1,3 @@
+import './legal.css';
+export function LegalLinks(){return <nav className="lf-legal-links" aria-label="Documentos legais"><a href="/termos" target="_blank" rel="noopener noreferrer">Termos de uso</a><a href="/privacidade" target="_blank" rel="noopener noreferrer">Política de privacidade</a></nav>}
+export function LegalConsent({checked,onChange}:{checked:boolean;onChange:(value:boolean)=>void}){return <label className="lf-legal-consent"><input type="checkbox" required checked={checked} onChange={e=>onChange(e.target.checked)}/><span>Li e aceito os <a href="/termos" target="_blank" rel="noopener noreferrer">Termos de uso</a> e declaro ciência da <a href="/privacidade" target="_blank" rel="noopener noreferrer">Política de privacidade</a>.</span></label>}
