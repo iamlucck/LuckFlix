@@ -1,0 +1,1 @@
+Restauracao dos arquivos da Etapa 3.2 sobrescritos pela Etapa 4. Mantem layout.tsx e loading-modern.css atuais e nao altera APIs, SQL ou history-panel.tsx. Execute npm run build antes de publicar.

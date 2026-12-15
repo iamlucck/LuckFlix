@@ -1,0 +1,2 @@
+# Smart Notifications
+Execute prisma/notifications-beta3.sql no Supabase antes de testar. A restrição antiga aceita somente community/imports, mas a API também grava invites. A migração preserva os registros e pode ser repetida. Atendimento continua sendo marcado no painel de atendimento, não pela limpeza de notificações. A limpeza atua nos itens carregados (até 50 por categoria). Testar leitura, remoção, limpeza e persistência após recarregar; testar também outra conta. Preferências ficam no menu da própria central.

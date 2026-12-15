@@ -1,0 +1,2 @@
+LuckFlix 0.4.0 — Interface visual
+Requer 0.3.0 instalada. Pare o servidor, faça backup de app/page.tsx e extraia na raiz do projeto. Não altera banco, .env ou API. Execute npm run dev -- --port 3001 --hostname 127.0.0.1. Teste busca, importação, favoritos, plataforma, visualização e nota. Sem dependências novas. Controle de episódios, edição/exclusão de histórico e autenticação ficam para versões futuras. Uso local. Atribuição textual TMDB incluída; logo oficial e revisão dos requisitos de atribuição pendentes.

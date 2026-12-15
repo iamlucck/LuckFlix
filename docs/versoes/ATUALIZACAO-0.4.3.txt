@@ -1,0 +1,2 @@
+LuckFlix 0.4.3 - Cinematic Edition
+Extraia na raiz do projeto com servidor parado. Preserve .env e banco. Requer 0.4.2 e integracao TMDB.

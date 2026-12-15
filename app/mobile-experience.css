@@ -1,0 +1,86 @@
+.lf .lf-mobile-menu{display:none}
+@media(max-width:760px){
+.lf,.lf.lf-collapsed{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 10px;min-width:0;width:auto}
+.lf .lf-mobile-menu{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;border-radius:10px;background:#251d32;border:1px solid #49385e;padding:8px 12px;color:#eee5ff}
+.lf-mobile-menu svg{width:20px;height:20px}.lf-mobile-menu span{margin-left:auto;color:#c4a9eb;font-size:12px}
+.lf .lf-side{display:none;position:static;max-height:none;height:auto;margin:0;padding:8px;min-width:0}
+.lf .lf-side.lf-mobile-open{display:block}.lf .lf-side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}.lf .lf-side nav button{display:flex;justify-content:flex-start;min-height:44px;width:100%;white-space:normal;text-align:left;padding:8px;gap:7px}.lf .lf-side nav button svg{flex:none;width:18px;height:18px}.lf .lf-side .lf-navtext{display:inline;font-size:12px}.lf .lf-side .lf-label,.lf .lf-side .lf-toggle,.lf .lf-sidefoot{display:none}
+.lf .lf-main{padding:0 0 24px;min-width:0}.lf .lf-main>header{padding:14px;margin-bottom:14px;border-radius:14px}.lf .lf-main>header h1{font-size:23px}.lf .lf-main>header p{font-size:13px}
+.lf-accountbar{gap:8px;padding:8px;margin:6px 10px 10px;position:relative;top:auto;min-width:0}.lf-accountbar .lf-header-slot{flex:1 1 100%;gap:8px;display:flex;flex-wrap:wrap;align-items:center}.lf-accountbar .lf-header-logo{padding-right:8px}.lf-accountbar .lf-header-logo img{width:76px;height:40px}.lf-accountbar button.lf-mini-activity{flex:1;min-width:0}.lf-mini-metrics{gap:6px;justify-content:space-between;width:100%}.lf-mini-metric+.lf-mini-metric{padding-left:6px}.lf-mini-metric>svg{display:none}.lf-mini-metric strong{font-size:16px}.lf-mini-metric small{font-size:10px}.lf-accountbar button.lf-header-queue{flex:1 1 100%;min-width:0;margin:0}.lf-accountbar .lf-profile-trigger{min-height:44px;margin-left:auto}.lf-profile-menu{max-width:calc(100vw - 32px);right:8px}
+.lf .lf-main[data-section="Início"] .lf-hero{min-height:260px;padding:20px 16px 38px;background-position:center}.lf .lf-main[data-section="Início"] .lf-hero h2{font-size:27px}.lf .lf-main[data-section="Início"] .lf-heading h2{font-size:18px}.lf .lf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.lf .lf-shelf .lf-grid{display:flex;gap:10px;scroll-snap-type:x proximity}.lf .lf-shelf .lf-poster{flex:0 0 126px;width:126px;min-width:0;scroll-snap-align:start}.lf .lf-cover{width:100%;aspect-ratio:2/3}.lf .lf-poster{min-width:0;text-align:left}.lf .lf-poster strong{overflow-wrap:anywhere}.lf .lf-main[data-section="Início"] .lf-continue-grid{grid-auto-columns:min(86%,320px);gap:10px}
+.lf .lf-actions,.lf .lf-filter-bar,.lf .lf-activity-toolbar,.lf .lf-review-tools{display:flex;flex-wrap:wrap;gap:8px;min-width:0}.lf .lf-actions button,.lf .lf-filter-bar select,.lf .lf-menu-search button{min-height:44px}.lf .lf-filter-bar select{max-width:100%;flex:1 1 130px}.lf .lf-menu-search input{min-width:0;font-size:16px}.lf .lf-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lf .lf-step-card{min-width:0;padding:12px}.lf .lf-activity-feature-grid,.lf .lf-insight-grid,.lf .lf-personal-grid,.lf .lf-guide-grid{grid-template-columns:minmax(0,1fr)}.lf .lf-activity-bars{min-width:0;overflow-x:auto}.lf .lf-activity-bars>div{min-width:0}.lf .lf-history-row,.lf .lf-import-row{gap:8px;padding:10px}.lf .lf-history-row strong{min-width:0;flex-basis:100%}.lf .lf-import-simple .lf-import-setup .lf-provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lf .lf-import-simple .lf-import-setup .lf-provider-grid>button{justify-content:flex-start}.lf .lf-import-optional{padding:10px}.lf .lf-review-edit,.lf .lf-review-decisions{display:flex;flex-wrap:wrap;min-width:0}.lf .lf-review-edit input,.lf .lf-review-edit select{max-width:100%;min-width:0}.lf .lf-ex-grid{grid-template-columns:minmax(0,1fr)}
+.lf .lf-overlay,.lf .lf-review-overlay{z-index:150;padding:8px;box-sizing:border-box}.lf .lf-modal,.lf .lf-review-popup{width:100%;max-height:calc(100dvh - 16px);padding:14px;box-sizing:border-box;border-radius:14px;overscroll-behavior:contain}.lf .lf-modal .lf-detail{gap:12px;padding-right:0}.lf .lf-modal .lf-detail img{width:88px;max-width:30%}.lf .lf-modal .lf-detail h2{font-size:22px}.lf .lf-modal .lf-movie-summary,.lf .lf-modal .lf-form{grid-template-columns:minmax(0,1fr)}.lf .lf-modal input,.lf .lf-modal select,.lf .lf-modal textarea{max-width:100%;font-size:16px}.lf .lf-modal .lf-close{min-width:44px;min-height:44px}.lf .lf-episode{flex-wrap:wrap;min-width:0}.lf .lf-episode-info{min-width:0}.lf .lf-season-bar,.lf .lf-season-tools{flex-wrap:wrap}.lf .lf-availability-list{flex-wrap:wrap}
+}
+@media(max-width:360px){.lf-mini-metric small{font-size:9px}.lf-mini-metric strong{font-size:14px}.lf-mini-label{letter-spacing:0}.lf-accountbar .lf-header-logo img{width:62px}.lf .lf-stats{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.lf .lf-mobile-menu,.lf .lf-poster,.lf .lf-continue-card{transition:none}}
+.lf-mobile-collection-actions{display:none}
+@media(max-width:760px){.lf .lf-mobile-collection-actions{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 24px}.lf-mobile-collection-actions small{color:#bba9d0}.lf .lf-mobile-collection-actions button{width:100%;min-height:44px;border:1px solid #654b85;border-radius:10px;background:#30223f;color:#eee5ff;padding:10px 14px;font-weight:600}.lf .lf-module-heading{scroll-margin-top:16px}}
+.lf-mobile-profile-info{display:none}
+@media(max-width:760px){
+.lf-accountbar{display:grid;grid-template-columns:minmax(0,1fr) 44px 52px;gap:8px;padding:10px 12px;border-radius:14px;align-items:center;background:linear-gradient(135deg,#241a34,#1a1524)}
+.lf-accountbar .lf-header-slot{display:contents}
+.lf-accountbar .lf-header-logo{grid-column:1;grid-row:1;justify-self:start;border:0;padding:0}
+.lf-accountbar .lf-header-logo img{width:88px;height:40px}
+.lf-accountbar .lf-notify{grid-column:2;grid-row:1;justify-self:center}
+.lf-accountbar .lf-profile-trigger{grid-column:3;grid-row:1;display:flex;justify-content:center;align-items:center;gap:3px;width:52px;min-width:0;padding:4px;margin:0;border-radius:24px;font-size:12px}
+.lf-accountbar .lf-profile-trigger>span:not(.lf-avatar){display:none}
+.lf-accountbar .lf-profile-trigger .lf-avatar{width:30px;height:30px;flex:none;margin:0}
+.lf-accountbar button.lf-mini-activity{grid-column:1/-1;grid-row:2;width:100%;padding:8px 4px 4px;border-top:1px solid #b99ae526;border-radius:0;gap:8px}
+.lf-accountbar .lf-mini-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.lf-accountbar .lf-mini-metric{justify-content:center;gap:5px}
+.lf-accountbar .lf-mini-metric>svg{display:block;width:16px;height:16px}
+.lf-accountbar .lf-mini-metric strong{font-size:16px}
+.lf-accountbar button.lf-header-queue,.lf-accountbar .lf-import-header-progress{grid-column:1/-1;width:100%;box-sizing:border-box}
+.lf-mobile-profile-info{display:grid;gap:4px;padding:10px 12px;border-bottom:1px solid #49385e;color:#eee5ff}.lf-mobile-profile-info small{color:#bba9d0}
+.lf .lf-home-collection{display:flex;overflow-x:auto;overflow-y:hidden;gap:10px;scroll-snap-type:x proximity;padding:0 0 10px;min-width:0;max-width:100%;scrollbar-width:thin;scrollbar-color:#9566d5 #30243e}
+.lf .lf-home-collection>.lf-poster{flex:0 0 126px;width:126px;min-width:0;scroll-snap-align:start}
+.lf .lf-main[data-section="Início"] .lf-mobile-collection-actions{margin:4px 0 16px;flex-direction:row;justify-content:space-between}.lf .lf-main[data-section="Início"] .lf-mobile-collection-actions button{width:auto;font-size:12px}
+}
+/* 4.6.3 — compact navigation and cinematic details */
+@media(max-width:760px){
+.lf .lf-mobile-menu{background:linear-gradient(110deg,#30213f,#211a2d);font-weight:650;padding:10px 14px;min-height:46px}
+.lf .lf-side.lf-mobile-open{padding:12px;border:1px solid #49385e;border-radius:14px;background:linear-gradient(150deg,#251b34,#171321)}
+.lf .lf-side nav{grid-template-columns:minmax(0,1fr);gap:3px}
+.lf .lf-side nav button{min-height:44px;padding:10px 14px;gap:12px;border-radius:9px}
+.lf .lf-side nav button.active{background:linear-gradient(100deg,#64428e,#39284e);color:#fff}
+.lf .lf-side .lf-navtext{font-size:14px}.lf .lf-side .lf-label{display:block;font-size:10px;letter-spacing:1.3px;color:#bca4da;padding:12px 12px 5px;margin:0}
+.lf .lf-overlay{padding:0;align-items:stretch;justify-content:center}
+.lf .lf-modal{width:100%;max-width:100%;max-height:100dvh;height:100dvh;margin:0;padding:16px;border-radius:0;overflow-y:auto;overflow-x:hidden;position:relative;box-sizing:border-box;background:#171321}
+.lf .lf-modal .lf-detail{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;align-items:start;margin:0 0 16px;padding:60px 0 16px;background-size:cover;background-position:center top;min-height:0;border-radius:12px}
+.lf .lf-modal .lf-detail>img{width:100px;max-width:100%;margin-left:0;grid-column:1;grid-row:1;aspect-ratio:2/3;object-fit:cover}
+.lf .lf-modal .lf-detail-copy{display:contents}
+.lf .lf-modal .lf-detail-copy>*{grid-column:2;min-width:0;overflow-wrap:anywhere;margin:0}
+.lf .lf-modal .lf-detail-copy>h2{font-size:24px;line-height:1.15;margin:0}
+.lf .lf-modal .lf-detail-copy>.lf-detail-synopsis,.lf .lf-modal .lf-detail-copy>.lf-detail-availability,.lf .lf-modal .lf-detail-copy>.lf-director{grid-column:1/-1;padding:12px;max-width:none;background:#171321e8;border-radius:10px}
+.lf .lf-modal .lf-detail-synopsis{font-size:14px;line-height:1.65}
+.lf .lf-modal .lf-title-actions{z-index:5}.lf .lf-modal .lf-title-actions-body{width:min(320px,calc(100vw - 40px));max-width:calc(100vw - 40px);box-sizing:border-box;max-height:65dvh;overflow:auto}
+.lf .lf-modal .lf-title-actions-body button{min-height:44px;white-space:normal}
+.lf .lf-modal .lf-cast>div{display:flex;overflow-x:auto;gap:12px;padding:4px 0 12px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#9566d5 #30243e}
+.lf .lf-modal .lf-cast article{flex:0 0 112px;scroll-snap-align:start}.lf .lf-modal .lf-cast article img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.lf .lf-modal .lf-compact-community,.lf .lf-modal .lf-personal-activity{padding:12px;border:1px solid #49385e;border-radius:12px;background:#211a2c;margin:12px 0}
+.lf .lf-modal .lf-compact-community summary{min-height:44px;cursor:pointer;line-height:1.5}
+}
+/* 4.6.4 — consistent navigation glyphs and modal controls */
+.lf .lf-side nav button{align-items:center;gap:12px}
+.lf .lf-side nav button>svg{width:20px;height:20px;flex:0 0 20px;stroke-width:1.75;opacity:.85}
+.lf .lf-side nav button.active>svg{opacity:1;color:#e3ccff}
+.lf.lf-collapsed .lf-side nav button{justify-content:center}
+.lf .lf-modal>.lf-close,.lf .lf-modal>.lf-title-actions>summary{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;box-sizing:border-box;border:1px solid #b99ae540;border-radius:12px;background:#21182fee;color:#f3eaff;line-height:1;cursor:pointer;list-style:none}
+.lf .lf-modal>.lf-close{position:absolute;top:12px;right:12px;z-index:7}
+.lf .lf-modal>.lf-title-actions{position:absolute;top:12px;right:64px;margin:0;z-index:6}
+.lf .lf-modal>.lf-title-actions>summary::-webkit-details-marker{display:none}
+.lf .lf-modal>.lf-title-actions>summary svg{stroke-width:3}
+.lf .lf-modal>.lf-title-actions .lf-title-actions-body{right:0;max-width:calc(100vw - 84px)}
+@media(max-width:760px){.lf.lf-collapsed .lf-side nav button{justify-content:flex-start}.lf .lf-side nav button>svg{width:20px;height:20px;flex-basis:20px}.lf .lf-modal>.lf-close,.lf .lf-modal>.lf-title-actions{top:12px}}
+
+/* 5.6.6 — navigation in the mobile header */
+.lf-accountbar .lf-header-menu{display:none}
+@media(max-width:760px){
+.lf-accountbar{grid-template-columns:44px minmax(0,1fr) 44px 52px}
+.lf-accountbar .lf-header-menu{display:grid;place-items:center;grid-column:1;grid-row:1;width:44px;height:44px;padding:0;border:1px solid #b99ae526;border-radius:10px;background:#ffffff08;color:#eee5ff;cursor:pointer}
+.lf-accountbar .lf-header-menu[aria-expanded="true"]{background:#a78bfa26;color:#e3ccff}
+.lf-accountbar .lf-header-logo{grid-column:2;justify-self:center}
+.lf-accountbar .lf-notify{grid-column:3}
+.lf-accountbar .lf-profile-trigger{grid-column:4}
+.lf-accountbar .lf-header-menu:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}
+}

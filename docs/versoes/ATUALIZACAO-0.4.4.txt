@@ -1,0 +1,1 @@
+Extraia na raiz do projeto com servidor parado. Preserve .env e banco. Se existir app/favicon.ico, renomeie para favicon.ico.bak para evitar conflito com o novo icon.png. Reinicie o servidor. Teste menu, banner, cadastro e historico.

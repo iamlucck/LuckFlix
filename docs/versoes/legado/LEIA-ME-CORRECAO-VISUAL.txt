@@ -1,0 +1,1 @@
+Correção visual pós Etapa 3. Extraia na raiz do projeto. Sem SQL ou dependências novas. Compile e teste localmente. Restaura portal do cabeçalho, notificações existentes, atendimento administrativo, abas sociais e botão lateral. Não altera APIs sociais.

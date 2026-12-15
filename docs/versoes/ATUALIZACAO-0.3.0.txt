@@ -1,0 +1,7 @@
+LuckFlix 0.3.0 - TMDB
+Extraia na raiz do projeto. Nenhuma migration ou dependencia nova.
+Adicione TMDB_READ_ACCESS_TOKEN ao .env (token de leitura da API TMDB, nao a chave v3). Nao compartilhe o token.
+Reinicie o servidor. Execute scripts/test-api-030.ps1 para testar buscas sem gravar dados.
+POST /api/tmdb/import aceita tmdbId numerico e type MOVIE ou SERIES. Importacao repetida preserva dados existentes.
+A importacao nao marca o titulo como assistido. Temporadas e episodios ainda nao sao importados.
+A interface futura deve incluir atribuicao TMDB conforme os termos da API.

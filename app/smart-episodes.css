@@ -1,0 +1,11 @@
+.lf-smart-episodes .lf-quick-next{display:grid;gap:9px;padding:14px;border:1px solid #7950a1;border-radius:12px;background:linear-gradient(135deg,#39204f,#21192e);margin:12px 0}
+.lf-smart-episodes .lf-quick-next small,.lf-smart-episodes .lf-quick-row small{color:#cbb4e8;font-size:11px;letter-spacing:.04em}
+.lf-smart-episodes .lf-quick-next strong{font-size:15px;overflow-wrap:anywhere}
+.lf-smart-episodes .lf-quick-next button,.lf-smart-episodes .lf-episode-expand,.lf-smart-episodes .lf-episode-config{width:100%;min-height:44px;white-space:normal}
+.lf-smart-episodes .lf-episode-config{font-size:12px;color:#cbb4e8;text-align:left;background:transparent}
+.lf-smart-episodes .lf-quick-list{margin:14px 0;display:grid;gap:6px}
+.lf-smart-episodes .lf-quick-list h4{margin:0 0 4px;font-size:13px}
+.lf-smart-episodes .lf-quick-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border:1px solid #49375c;border-radius:9px;background:#211a2d}
+.lf-smart-episodes .lf-quick-row span{display:grid;gap:4px;min-width:0}.lf-smart-episodes .lf-quick-row strong{font-size:13px;overflow-wrap:anywhere}.lf-smart-episodes .lf-quick-row button{min-height:44px;min-width:64px;color:#e3c9ff}
+@media(min-width:701px){.lf-smart-episodes .lf-quick-next{grid-template-columns:minmax(0,1fr) auto;align-items:center}.lf-smart-episodes .lf-quick-next small{grid-column:1/-1}.lf-smart-episodes .lf-quick-next button{width:auto}}
+@media(max-width:700px){.lf-smart-episodes .lf-episode-settings{display:grid;grid-template-columns:minmax(0,1fr)}.lf-smart-episodes .lf-episode-settings input,.lf-smart-episodes .lf-episode-settings select{width:100%;min-width:0;min-height:44px}.lf-smart-episodes .lf-episode button{min-height:44px;min-width:44px}}

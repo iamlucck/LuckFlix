@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE public.lfaccount ADD COLUMN IF NOT EXISTS avataricon text NOT NULL DEFAULT 'initial', ADD COLUMN IF NOT EXISTS avatarcolor text NOT NULL DEFAULT '#7950bd';
+COMMIT;

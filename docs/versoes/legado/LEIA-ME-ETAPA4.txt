@@ -1,0 +1,7 @@
+ETAPA 4 EXPERIMENTAL — somente sincronização de registros já identificados.
+1. Pause importações e faça backup. Aplique prisma/background-4.sql no Supabase.
+2. Extraia sobre 1.3 etapa 3.2. npm run build. Teste localmente.
+3. Gere segredo aleatório (PowerShell: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"). Configure LUCKFLIX_WORKER_SECRET na Vercel e redeploy. Não compartilhe o segredo.
+4. No Supabase Cron, crie job HTTP POST a cada minuto (* * * * *) para https://SEU-DOMINIO/api/internal/background-import com Authorization: Bearer SEU_SEGREDO. Use Vault para armazenar o segredo se configurar via SQL. Não use URL localhost.
+5. Envie pequena lista revisada pelo novo painel. Confira execução no Cron e histórico. Pause/retome. Só então teste lista grande.
+A fila é uma cópia independente; checkpoint original não recebe estados do worker. Não sincronize a mesma lista simultaneamente nem reenvie a mesma lista. A proteção existente contra duplicidades é reutilizada. A identificação TMDB inicial continua no navegador. Não há notificação no sino, painel administrativo nem reprocessamento de falhas finais nesta entrega. Status persistente no painel. Limite de 25 por execução, orçamento de 35 segundos entre itens, sem garantia de duração de cada item. Cotas gratuitas devem ser monitoradas. Desative Cron para interromper processamento global.

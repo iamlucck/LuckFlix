@@ -1,0 +1,38 @@
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import {SmartFeedback} from "./smart-feedback";
+import "./loading-modern.css";
+import PwaInstall from "./pwa-install";
+import "./pwa-install.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "LuckFlix",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "LuckFlix", statusBarStyle: "default" },
+  icons: { apple: "/pwa/icon-180.png" },
+  description: "Sua biblioteca pessoal de filmes e séries.",
+};
+
+export const viewport: Viewport = { themeColor: "#160d20" };
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="pt-BR"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">{children}<SmartFeedback/><PwaInstall/></body>
+    </html>
+  );
+}

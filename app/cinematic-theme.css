@@ -1,0 +1,114 @@
+/* LuckFlix Cinematic Theme — visual only; no layout or interaction changes. */
+:root { --lf-cinema-bg:#0d0815; --lf-cinema-line:#583477; --lf-cinema-text:#f5f0ff; }
+html body { background:#0d0815; }
+.lf { --accent:#c084fc; --muted:#b9a9cc; --line:#49305e; color:var(--lf-cinema-text); background:#0d0815; }
+.lf .lf-main,.lf .lf-main[data-section="Início"] { background:radial-gradient(ellipse at 100% 0%,#39105c66,transparent 42%),radial-gradient(ellipse at 65% 100%,#290b4566,transparent 45%),#0d0815; --home-line:#54316b; }
+.lf .lf-side { background:radial-gradient(ellipse 135% 32% at 0% 106%,#7e16c755,transparent 85%),linear-gradient(160deg,#1b1029,#100919 72%); border-color:#4c2a65; }
+/* Static curved light streak, drawn with CSS; never intercepts taps. */
+.lf .lf-side::after { content:""; position:absolute; bottom:0; left:0; width:100%; height:95px; pointer-events:none; background:radial-gradient(ellipse 125% 105% at -15% -12%,transparent 72%,#9b25e955 76%,#d84cff 78%,#8b16df55 80%,transparent 88%); opacity:.75; }
+.lf .lf-side nav,.lf .lf-side .lf-sidefoot { position:relative; z-index:1; }
+.lf .lf-side nav button.active { background:linear-gradient(110deg,#7b18c4,#35124f); color:#fff; box-shadow:inset 0 0 0 1px #c67bff,0 0 15px #a125e94d; }
+.lf .lf-side nav button:hover:not(.active) { background:#a855f719; color:#fff; }
+.lf-accountbar { background:linear-gradient(110deg,#170d24,#100a1b 65%,#211033); border-bottom:1px solid #492b61; }
+.lf-accountbar .lf-profile-trigger { background:linear-gradient(145deg,#45166d,#21102f); border-color:#8050a8; }
+.lf-accountbar .lf-profile-menu,.lf-accountbar .lf-profile-menu.lf-profile-premium { background:linear-gradient(145deg,#2a163c,#160e23 60%)!important; border-color:#8550b0!important; box-shadow:0 12px 32px #0009,0 0 18px #8d2cce22; }
+.lf .lf-hero { border:1px solid #62368a; box-shadow:0 12px 28px #0005,0 8px 24px #9c22e32b; }
+.lf .lf-hero>div,.lf .lf-hero .lf-dots { z-index:1; }
+.lf button.lf-primary { background:linear-gradient(145deg,#c084fc,#8b2ce8)!important; color:#10051d!important; border-color:#d4a2ff!important; box-shadow:0 3px 14px #a12bef44; }
+.lf .lf-cover { background:#21152f; box-shadow:inset 0 0 0 1px #a855f733; }
+.lf .lf-continue-card,.lf .lf-main[data-section="Início"] .lf-continue-card { background:linear-gradient(145deg,#241431,#160e22); border-color:#52336b; }
+.lf .lf-main>header,.lf .lf-main[data-section="Importar histórico"]>header { background:linear-gradient(120deg,#28143b,#160e22); border-color:#52336b; }
+.lf .lf-modal,.lf .lf-title-actions-body { border-color:#69408b; }
+.lf .lf-mobile-menu { background:linear-gradient(110deg,#28143b,#160e22); border-color:#69408b; }
+.lf .lf-premium-footer { border-color:#4b2a64; background:radial-gradient(ellipse at 50% 100%,#42126866,transparent 75%),#110b1b; }
+@media(max-width:760px) { .lf .lf-side::after { display:none; } .lf .lf-hero { box-shadow:0 7px 18px #9c22e329; } .lf .lf-main,.lf .lf-main[data-section="Início"] { background:radial-gradient(ellipse at 100% 0%,#39105c44,transparent 35%),#0d0815; } }
+/* Destaques e coleção compacta */
+.lf .lf-hero { position:relative; touch-action:pan-y; padding-bottom:64px; }
+.lf .lf-hero .lf-hero-controls { position:absolute; bottom:12px; right:14px; display:flex; align-items:center; gap:8px; width:auto; max-width:none; z-index:3; }
+.lf .lf-hero-controls button { display:grid; place-items:center; width:40px; height:40px; padding:0; border:1px solid #9665bc; border-radius:50%; background:#160d24e8; color:#fff; font-size:26px; line-height:1; cursor:pointer; }
+.lf .lf-hero-controls span { color:#fff; background:#160d24e8; padding:5px 8px; border-radius:12px; font-size:12px; }
+@media(min-width:761px){
+.lf .lf-home-collection { display:flex; overflow-x:auto; gap:14px; max-width:100%; min-width:0; padding-bottom:12px; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:#9566d5 #30243e; }
+.lf .lf-home-collection>.lf-poster { flex:0 0 clamp(130px,14vw,185px); min-width:0; scroll-snap-align:start; }
+.lf .lf-main[data-section="Início"] .lf-mobile-collection-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 20px; }
+.lf .lf-main[data-section="Início"] .lf-mobile-collection-actions button { border:1px solid #8050a8; border-radius:20px; padding:8px 16px; background:#28143b; color:#f5f0ff; cursor:pointer; }
+}
+
+/* Indicadores clicáveis, sem contador numérico. */
+.lf .lf-hero-controls .lf-hero-indicators { display:flex; align-items:center; gap:3px; }
+.lf .lf-hero-controls .lf-hero-indicators button { width:13px; height:28px; min-width:0; min-height:0; border:0; background:transparent; box-shadow:none; border-radius:0; }
+.lf .lf-hero-controls .lf-hero-indicators button::after { content:""; width:7px; height:7px; border-radius:50%; background:#b5aabd99; }
+.lf .lf-hero-controls .lf-hero-indicators button.active::after { background:#c084fc; box-shadow:0 0 7px #a855f7; }
+.lf .lf-hero-controls .lf-hero-indicators button:focus-visible { outline:2px solid #c084fc; outline-offset:1px; }
+@media(max-width:760px){ .lf .lf-hero .lf-hero-controls { gap:5px; } .lf .lf-hero-controls .lf-hero-indicators { gap:1px; } }
+/* 4.6.12: reserve a separate control row, overriding home-specific padding. */
+.lf .lf-main[data-section="Início"] .lf-hero { padding-bottom:18px; }
+.lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls { position:relative; inset:auto; align-self:flex-end; flex:0 0 auto; margin-top:12px; display:flex; justify-content:center; align-items:center; gap:8px; width:max-content; max-width:100%; padding:2px 6px; border-radius:24px; background:#100919c9; }
+.lf .lf-hero .lf-hero-controls>button { flex:0 0 36px; width:36px; height:36px; min-width:36px; min-height:36px; border-radius:50%; border:1px solid #79529a; background:#21152f; padding:0; display:grid; place-items:center; }
+.lf .lf-hero-controls>button svg { width:18px; height:18px; display:block; }
+.lf .lf-hero-controls .lf-hero-indicators { flex:0 1 auto; min-width:0; gap:0; }
+.lf .lf-hero-controls .lf-hero-indicators button { flex:0 1 18px; width:18px; height:36px; padding:0; }
+.lf .lf-hero-controls .lf-hero-indicators button::after { width:6px; height:6px; }
+.lf .lf-hero-controls .lf-hero-indicators button.active::after { width:8px; height:8px; }
+@media(max-width:760px){
+ .lf .lf-main[data-section="Início"] .lf-hero { padding-bottom:12px; }
+ .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls { align-self:center; margin-top:16px; gap:4px; padding:0 4px; }
+ .lf .lf-hero .lf-hero-controls>button { flex-basis:44px; width:44px; height:44px; min-width:44px; min-height:44px; background:transparent; border-color:transparent; }
+ .lf .lf-hero-controls>button svg { width:16px; height:16px; }
+ .lf .lf-hero-controls .lf-hero-indicators button { width:16px; flex-basis:16px; height:44px; }
+}
+
+/* 4.6.13 — mobile title action popover */
+.lf-mobile-action-heading { display:none; }
+.lf .lf-title-actions-body>button.lf-primary>svg { width:18px; height:18px; flex-shrink:0; }
+.lf .lf-title-actions-body>button.lf-primary { display:flex; align-items:center; justify-content:center; gap:8px; }
+@media(max-width:760px){
+ .lf .lf-modal>.lf-title-actions .lf-title-actions-body { position:absolute; top:calc(100% + 8px); right:0; left:auto; width:min(258px,calc(100vw - 100px)); max-width:calc(100vw - 100px); padding:8px; border:1px solid #77539a; border-radius:14px; background:linear-gradient(150deg,#29183b,#171020); box-shadow:0 12px 32px #000a; max-height: min(65dvh,480px); overflow:auto; display:flex; flex-direction:column; gap:4px; box-sizing:border-box; }
+ .lf .lf-title-actions:not([open])>.lf-title-actions-body { display:none; }
+ .lf .lf-mobile-action-heading { display:block; padding:6px 9px 8px; color:#c6addf; font-size:10px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-bottom:1px solid #ffffff14; }
+ .lf .lf-modal .lf-title-actions-body>button.lf-primary,.lf .lf-modal .lf-title-actions-body .lf-actions>button { display:flex; align-items:center; justify-content:flex-start; gap:10px; width:100%; min-height:44px; padding:9px 10px; margin:0; border:1px solid transparent!important; border-radius:8px; background:transparent!important; color:#f5edff!important; box-shadow:none!important; text-align:left; font-size:13px; line-height:1.35; white-space:normal; }
+ .lf .lf-modal .lf-title-actions-body>button.lf-primary:first-of-type { background:#a855f71c!important; color:#e3c5ff!important; }
+ .lf .lf-modal .lf-title-actions-body>button.lf-primary>svg { color:#c084fc; }
+ .lf .lf-modal .lf-title-actions-body .lf-actions { display:flex; flex-direction:column; gap:3px; }
+ .lf .lf-modal .lf-title-actions-body .lf-actions>button.lf-remove-title { color:#fca5a5!important; }
+ .lf .lf-modal .lf-title-actions-body button:focus-visible { outline:2px solid #c084fc; outline-offset:-2px; }
+ .lf .lf-modal .lf-title-actions-body button:disabled { opacity:.5; }
+ .lf .lf-modal .lf-title-actions-body select { width:100%; min-height:44px; }
+}
+
+/* Minimal sidebar release information */
+.lf .lf-side .lf-sidefoot.lf-side-brand { padding:10px 10px 6px; margin-top:12px; border-top:1px solid #a855f733; color:#b9a9cc; text-transform:none; letter-spacing:normal; line-height:1.5; }
+.lf-side-version { display:block; color:#d4b9f5; font-size:11px; font-weight:600; }
+.lf-side-tagline { display:block; font-size:10px; margin-top:3px; overflow-wrap:normal; }
+.lf.lf-collapsed .lf-side-brand { display:none; }
+@media(max-width:760px){ .lf .lf-side .lf-sidefoot.lf-side-brand { padding:8px 8px 4px; margin-top:8px; } .lf.lf-collapsed .lf-side.lf-mobile-open .lf-side-brand { display:block; } }
+
+/* 4.6.19 — compact release credits */
+.lf .lf-side-brand .lf-side-version { display:inline-block; padding:4px 9px; margin-bottom:5px; border:1px solid #a855f766; border-radius:8px; background:#7130a533; color:#f0ddff; font-size:12px; font-weight:700; line-height:1.4; box-shadow:0 0 10px #a855f722; }
+.lf .lf-side-brand .lf-side-tagline { font-size:10px; line-height:1.5; color:#b9a9cc; margin-top:2px; }
+.lf .lf-side-brand .lf-side-tagline strong { color:#e5d6f6; font-weight:600; }
+
+/* Beta.1 — compact desktop navigation; retain scrolling when space is insufficient. */
+@media (min-width: 761px) {
+ .lf .lf-side { padding: 9px 10px; }
+ .lf .lf-side > nav { gap: 3px; flex-shrink: 0; }
+ .lf .lf-side > nav .lf-label { margin: 14px 10px 5px; line-height: 14px; }
+ .lf .lf-side > nav .lf-navitem:first-child .lf-label { margin-top: 4px; }
+ .lf .lf-side > nav button { min-height: 36px; padding: 6px 10px; gap: 10px; line-height: 18px; }
+ .lf .lf-side > nav button > svg { width: 18px; height: 18px; flex-basis: 18px; }
+ .lf .lf-side > nav button.active::before { top: 7px; bottom: 7px; }
+ .lf .lf-side .lf-toggle { width: 32px; height: 32px; margin-bottom: 4px; }
+ .lf .lf-side .lf-sidefoot.lf-side-brand { margin-top: 8px; padding: 7px 8px 3px; flex-shrink: 0; }
+ .lf .lf-side-brand .lf-side-version { padding: 2px 8px; margin-bottom: 2px; }
+ .lf .lf-side-brand .lf-side-tagline { margin-top: 1px; line-height: 1.4; }
+ .lf.lf-collapsed .lf-side { padding-inline: 6px; }
+ .lf.lf-collapsed .lf-side > nav button { padding-inline: 4px; }
+ .lf.lf-collapsed .lf-side > nav .lf-navitem:nth-child(3),
+ .lf.lf-collapsed .lf-side > nav .lf-navitem:nth-child(7) { margin-top: 5px; padding-top: 5px; }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+ .lf .lf-side > nav { gap: 2px; }
+ .lf .lf-side > nav .lf-label { margin-top: 8px; margin-bottom: 3px; }
+ .lf .lf-side > nav button { min-height: 32px; padding-block: 4px; }
+ .lf .lf-side .lf-sidefoot.lf-side-brand { margin-top: 5px; padding-top: 5px; }
+}

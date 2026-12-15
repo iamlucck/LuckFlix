@@ -1,0 +1,5 @@
+LuckFlix 1.1 - Etapa 4: denúncias e moderação.
+Base: Correção Visual Etapa 3. Faça backup antes de executar prisma/social-4.sql no Supabase.
+Extraia na raiz do projeto, compile com npm run build e teste localmente.
+Teste com dois usuários: denunciar publicação/comentário de outro membro; abrir painel administrativo > Denúncias da comunidade; arquivar ou remover; verificar que membro comum não acessa a fila. A remoção é definitiva. Ações registradas em lfaudit.
+Limites: limpeza em massa, marcação de testes e interface de auditoria não incluídas. Denúncias arquivadas não reaparecem na fila. Não testado em banco real.

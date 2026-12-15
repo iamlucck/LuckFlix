@@ -1,0 +1,7 @@
+LuckFlix 0.2.0
+Extraia na raiz do projeto com servidor parado. Não altera banco, schema ou dependências.
+GET/POST /api/titles, /api/platforms, /api/history, /api/ratings
+GET/PATCH/DELETE /api/titles/{id}
+DELETE exclui também histórico, avaliações e temporadas relacionados.
+Datas aproximadas: MONTH usa dia 01; YEAR usa 01-01; UNKNOWN usa null. Datas retornadas são as primeiras/últimas conhecidas, não garantidamente as reais.
+Histórico de episódios, edição de histórico e autenticação ficam para próximas versões.

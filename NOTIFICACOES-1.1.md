@@ -1,0 +1,3 @@
+# Instalação incremental
+Backup primeiro. Aplicar prisma/community-1.1.sql e depois prisma/notifications-1.1.sql no Supabase antes de iniciar o novo código. A migração de gerenciamento 1.1 deve já estar aplicada. Extrair na raiz do projeto. npm run build; npx next start -p 3001.
+Notificações de outros membros, últimas 50 em 30 dias, atualização a cada 30 segundos. Visualizações são opt-in pelo sino; desligar remove eventos de visualização publicados. Não importa eventos anteriores à instalação. Registros em lote podem gerar notificações agrupadas por título em cinco minutos. Não inclui texto de comentários. Testar com duas contas e cadastro novo. Não foi executado build nem SQL em banco real.

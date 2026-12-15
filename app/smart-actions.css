@@ -1,0 +1,56 @@
+/* Title actions: scoped to the title dialog. */
+.lf .lf-modal>.lf-title-actions>summary{background:#211d2beF;border:1px solid #ffffff24;border-radius:12px;transition:background .15s,border-color .15s}
+.lf .lf-modal>.lf-title-actions[open]>summary,.lf .lf-modal>.lf-title-actions>summary:hover{background:#39304c;border-color:#a78bfa80}
+.lf .lf-modal>.lf-title-actions .lf-title-actions-body{position:absolute;top:calc(100% + 8px);right:0;left:auto;width:min(290px,calc(100vw - 88px));max-width:calc(100vw - 88px);max-height:65dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:8px;background:#1c1825;border:1px solid #ffffff24;border-radius:15px;box-shadow:0 16px 40px #0009;color:#eee8f5;scrollbar-width:thin;scrollbar-color:#625471 transparent}
+.lf .lf-title-actions:not([open])>.lf-title-actions-body{display:none}
+.lf .lf-title-actions-body .lf-mobile-action-heading{display:block;padding:8px 10px;color:#b8abc9;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;border:0}
+.lf .lf-modal .lf-title-actions-body .lf-actions{display:flex;flex-direction:column;gap:3px;margin:0;padding:0}
+.lf .lf-modal .lf-title-actions-body>button.lf-primary,.lf .lf-modal .lf-title-actions-body .lf-actions>button{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:44px;padding:9px 10px;margin:0;border:0!important;border-radius:8px;background:transparent!important;color:#eee8f5!important;box-shadow:none!important;text-align:left;font-size:13px;line-height:1.35;white-space:normal}
+.lf .lf-modal .lf-title-actions-body>button.lf-primary:first-of-type{background:#a78bfa19!important;color:#e0d4ff!important}
+.lf .lf-modal .lf-title-actions-body .lf-actions>button:hover,.lf .lf-modal .lf-title-actions-body>button.lf-primary:hover{background:#ffffff0d!important}
+.lf .lf-title-actions-body button>svg,.lf .lf-title-actions-body .lf-detail-management>summary>svg{width:18px;height:18px;flex:none;color:#b5a9c6}
+.lf .lf-title-actions-body .lf-action-status{display:grid;gap:7px;padding:10px 5px 5px;border-top:1px solid #ffffff12;color:#b8abc9;font-size:11px}
+.lf .lf-title-actions-body .lf-action-status select{width:100%;min-width:0;min-height:44px;border:1px solid #ffffff20;border-radius:9px;background:#25202f;color:#eee8f5;padding:8px;font-size:13px}
+.lf .lf-title-actions-body>.lf-detail-management{margin:0;padding:0;border:0;background:transparent;min-width:0}
+.lf .lf-title-actions-body>.lf-detail-management>summary{display:flex;align-items:center;gap:9px;min-height:44px;padding:9px 10px;list-style:none;cursor:pointer;font-size:13px;border-radius:8px}
+.lf .lf-title-actions-body>.lf-detail-management>summary::-webkit-details-marker{display:none}
+.lf .lf-title-actions-body>.lf-detail-management>summary>span{flex:1;min-width:0}
+.lf .lf-title-actions-body>.lf-detail-management[open]>summary>svg:last-child{transform:rotate(90deg)}
+.lf .lf-modal .lf-title-actions-body .lf-action-danger{border-top:1px solid #ffffff12;padding-top:5px;margin-top:3px}
+.lf .lf-modal .lf-title-actions-body .lf-action-danger>button,.lf .lf-title-actions-body .lf-action-danger>button>svg{color:#fda4af!important}
+.lf .lf-title-actions-body :is(button,summary,select):focus-visible{outline:2px solid #c4b5fd;outline-offset:-2px}
+
+/* Compact title actions; retain touch targets and overflow fallback. */
+.lf .lf-title-actions-body .lf-mobile-action-heading{padding:4px 10px}
+.lf .lf-title-actions-body .lf-action-status{padding:5px 10px;gap:5px;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.lf .lf-title-actions-body .lf-action-status select{min-width:0;width:100%}
+@media (min-width: 769px) and (pointer:fine){.lf .lf-modal .lf-title-actions-body>button.lf-primary,.lf .lf-modal .lf-title-actions-body .lf-actions>button,.lf .lf-title-actions-body>.lf-detail-management>summary,.lf .lf-title-actions-body .lf-action-status select{min-height:36px;padding:7px 10px}}
+
+/* Premium actions: isolated from nested episode and history controls. */
+.lf .lf-modal>.lf-title-actions .lf-title-actions-body{width:min(320px,calc(100vw - 56px));max-width:calc(100vw - 56px);padding:12px;gap:6px;border-radius:20px;background:linear-gradient(150deg,#2a2038,#1b1726 65%);border:1px solid #a78bfa38;box-shadow:0 20px 50px #000a,inset 0 1px 0 #ffffff0d}
+.lf .lf-title-actions-body .lf-mobile-action-heading{font-size:14px;font-weight:700;color:#f2eafa;letter-spacing:0;padding:5px 8px 9px}
+.lf .lf-modal .lf-title-actions-body>.lf-actions:not(.lf-action-danger){gap:5px}
+.lf .lf-title-actions-body .lf-action-status{order:-1;display:grid;grid-template-columns:1fr;gap:5px;padding:10px 12px;border:1px solid #a78bfa30;border-radius:13px;background:#a78bfa12;margin:0 0 4px}
+.lf .lf-title-actions-body .lf-action-status>span{display:flex;align-items:center;gap:7px;color:#d3bce9;font-size:11px}
+.lf .lf-title-actions-body .lf-action-status>span>svg{width:15px;height:15px}
+.lf .lf-title-actions-body .lf-action-status select{background:#352643;border-color:#a78bfa35;font-weight:600;color:#f5edff;min-height:44px;font-size:14px}
+.lf .lf-modal .lf-title-actions-body>.lf-actions>button,.lf .lf-title-actions-body>.lf-detail-management>summary,.lf .lf-modal .lf-title-actions-body>button.lf-primary{min-height:48px;padding:8px;border-radius:12px;gap:10px}
+.lf .lf-title-actions-body>.lf-actions>button>svg,.lf .lf-title-actions-body>.lf-detail-management>summary>svg:first-child,.lf .lf-title-actions-body>button.lf-primary>svg{width:34px;height:34px;padding:8px;box-sizing:border-box;border-radius:10px;background:#a78bfa14;color:#d8b4fe}
+.lf .lf-title-actions-body>.lf-detail-management>summary:hover{background:#ffffff0b}
+.lf .lf-title-actions-body .lf-action-subtitle{display:block;font-size:11px;font-weight:400;color:#b8abc9;margin-top:3px}
+.lf .lf-modal .lf-title-actions-body .lf-action-danger{padding-top:5px;margin-top:2px}
+.lf .lf-title-actions-body .lf-action-danger>button>svg{background:#ef444412}
+.lf .lf-title-actions-body button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:768px){.lf .lf-title-actions-body .lf-action-status select{font-size:16px}.lf .lf-modal>.lf-title-actions .lf-title-actions-body{max-height:65dvh}}
+
+/* Flat, compact menu; tracking belongs to the title details. */
+.lf .lf-modal>.lf-title-actions .lf-title-actions-body{width:min(270px,calc(100vw - 72px));padding:7px;gap:2px;border-radius:14px;background:#211a2c}
+.lf .lf-modal .lf-title-actions-body>.lf-actions:not(.lf-action-danger){display:flex;align-items:stretch;gap:2px}
+.lf .lf-title-actions-body .lf-action-status{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;width:100%;box-sizing:border-box;background:none;border:0;margin:0;padding:5px 8px}
+.lf .lf-title-actions-body .lf-action-status select{background:#30243e;border:0;min-height:40px;padding:6px;font-size:13px}
+.lf .lf-modal .lf-title-actions-body>.lf-actions>button,.lf .lf-modal .lf-title-actions-body>button.lf-primary,.lf .lf-modal .lf-title-actions-body>button.lf-history-link{display:flex;align-items:center;justify-content:flex-start;width:100%;gap:10px;min-height:44px;margin:0;padding:8px;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:8px;text-align:left;color:#eee8f5;font-size:13px}
+.lf .lf-title-actions-body button>svg{width:18px!important;height:18px!important;padding:0!important;background:none!important;color:#c4a0ed}
+.lf .lf-modal .lf-title-actions-body>button.lf-history-link:hover{background:#ffffff0d!important}
+.lf .lf-inline-tracking{display:grid;gap:12px;margin:16px 0;min-width:0}
+.lf .lf-inline-tracking>.lf-series{margin:0;min-width:0}
+@media(max-width:768px){.lf .lf-title-actions-body .lf-action-status select{min-height:44px;font-size:16px}}

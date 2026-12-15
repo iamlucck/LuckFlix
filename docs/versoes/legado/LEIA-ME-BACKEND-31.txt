@@ -1,0 +1,7 @@
+LuckFlix 1.3 Backend Turbo 3.1 — experimental
+Extrair sobre etapa 3. Sem SQL. Pausar importacoes e guardar copia dos arquivos substituidos.
+Platforms: evita seis upserts por leitura quando plataformas ja existem.
+Analytics e continue-watching: projecoes menores, mesmo formato de resposta.
+Server-Timing: auth e handler nas rotas protegidas; verificar Network > Headers.
+Conexao: limite padrao permanece 1. Opcionalmente testar LUCKFLIX_DB_CONNECTION_LIMIT=2 no .env.local (reiniciar servidor). Monitorar conexoes Supabase; reverter para 1 se necessario. Nao ativar automaticamente em producao.
+Sem cache pessoal, paginacao, indices ou alteracao de dados historicos. Testar build e tempos antes de publicar.

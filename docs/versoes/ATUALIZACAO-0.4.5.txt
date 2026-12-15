@@ -1,0 +1,2 @@
+LuckFlix 0.4.5 — Responsive Edition
+Base: 0.4.4. Faça backup de app/page.tsx e app/luckflix.css. Extraia na raiz do projeto. Não altera banco, APIs ou branding. Reinicie o servidor. Teste menu expandido/recolhido, busca, indicadores e rolagem das prateleiras.

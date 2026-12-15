@@ -1,0 +1,4 @@
+import {current} from '@/lib/auth';
+import {main} from '@/lib/prisma';
+import {NextResponse} from 'next/server';
+export async function GET(){if((await current())?.role!=='admin')return NextResponse.json({}, {status:403});try{const rows=await main.$queryRaw`SELECT j.id,a.username,j.filename,j.kind,j.status,j.updatedat,count(i.idx)::int total,count(i.idx) FILTER(WHERE i.status='done')::int done,count(i.idx) FILTER(WHERE i.status='failed')::int failed FROM public.lfbackgroundjob j JOIN public.lfaccount a ON a.id=j.accountid LEFT JOIN public.lfbackgrounditem i ON i.accountid=j.accountid AND i.jobid=j.id GROUP BY j.accountid,j.id,a.username ORDER BY j.updatedat DESC LIMIT 100`;return NextResponse.json(rows,{headers:{'Cache-Control':'no-store'}});}catch{return NextResponse.json({}, {status:500});}}

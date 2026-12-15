@@ -1,0 +1,11 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS public.lfbackgroundjob(accountid text NOT NULL REFERENCES public.lfaccount(id) ON DELETE CASCADE,id text NOT NULL, filename text NOT NULL, status text NOT NULL DEFAULT 'queued', updatedat timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(accountid,id));
+CREATE TABLE IF NOT EXISTS public.lfbackgrounditem(accountid text NOT NULL,jobid text NOT NULL,idx integer NOT NULL,payload jsonb NOT NULL,status text NOT NULL DEFAULT 'pending',attempts integer NOT NULL DEFAULT 0, error text,PRIMARY KEY(accountid,jobid,idx),FOREIGN KEY(accountid,jobid) REFERENCES public.lfbackgroundjob(accountid,id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS public.lfbackgroundlease(id integer PRIMARY KEY,untilat timestamptz NOT NULL, token text NOT NULL);
+INSERT INTO public.lfbackgroundlease VALUES(1,'epoch','') ON CONFLICT DO NOTHING;
+ALTER TABLE public.lfbackgroundjob ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.lfbackgrounditem ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.lfbackgroundlease ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.lfbackgroundjob,public.lfbackgrounditem,public.lfbackgroundlease FROM PUBLIC,anon,authenticated;
+CREATE INDEX IF NOT EXISTS lfbackground_pending ON public.lfbackgrounditem(accountid,jobid,idx) WHERE status='pending';
+COMMIT;
