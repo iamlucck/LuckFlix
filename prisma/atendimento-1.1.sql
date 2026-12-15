@@ -1,0 +1,12 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS public.lffeedback(id bigserial PRIMARY KEY,accountid text REFERENCES public.lfaccount(id) ON DELETE SET NULL,category text NOT NULL,subject text NOT NULL,message text NOT NULL,createdat timestamptz NOT NULL DEFAULT now(),status text NOT NULL DEFAULT 'pending',delivery text NOT NULL DEFAULT 'pending');
+ALTER TABLE public.lffeedback ADD COLUMN IF NOT EXISTS priority text NOT NULL DEFAULT 'normal', ADD COLUMN IF NOT EXISTS updatedat timestamptz NOT NULL DEFAULT now();
+CREATE TABLE IF NOT EXISTS public.lffeedback_reply(id bigserial PRIMARY KEY,ticketid bigint NOT NULL REFERENCES public.lffeedback(id) ON DELETE CASCADE,actor text REFERENCES public.lfaccount(id) ON DELETE SET NULL,official boolean NOT NULL DEFAULT false,private boolean NOT NULL DEFAULT false,message text NOT NULL,createdat timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS public.lffeedback_read(ticketid bigint REFERENCES public.lffeedback(id) ON DELETE CASCADE,accountid text REFERENCES public.lfaccount(id) ON DELETE CASCADE,seenat timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(ticketid,accountid));
+ALTER TABLE public.lffeedback ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.lffeedback_reply ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.lffeedback_read ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.lffeedback,public.lffeedback_reply,public.lffeedback_read FROM PUBLIC,anon,authenticated;
+CREATE INDEX IF NOT EXISTS lffeedback_account_idx ON public.lffeedback(accountid,createdat);
+CREATE INDEX IF NOT EXISTS lffeedback_reply_idx ON public.lffeedback_reply(ticketid,id);
+COMMIT;

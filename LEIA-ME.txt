@@ -1,0 +1,1 @@
+Pacote incremental parcial. Extrair sobre a versão Detalhes Minimalistas. npm run build; npx next start -p 3001. Sem SQL. Inclui atividade unificada, rankings pessoais básicos, atendimento compacto e retry do ranking. Não inclui feed social, gêneros, moderação nova ou seguidores. Build não executado.

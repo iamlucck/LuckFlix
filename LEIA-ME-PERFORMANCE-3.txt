@@ -1,0 +1,4 @@
+LuckFlix 1.3 Etapa 3 - Performance Global (incremental)
+Substituir app/page.tsx. Sem SQL ou dependencias novas.
+Colecao e plataformas independentes; evita recarga inicial duplicada de atividade e andamento; memoiza mapa de atividade; registra GET acima de 1s no console do navegador.
+Nao altera importacao. Sem teste de build completo ou banco real. Cache persistente, indices e paginacao nao incluidos.

@@ -1,0 +1,7 @@
+LuckFlix — Etapa 3: Interações sociais
+Pré-requisito: Etapas 1 e 2 instaladas, incluindo social-2.sql.
+Faça backup do banco e dos arquivos. Pare o servidor. Extraia na raiz do projeto.
+Execute prisma/social-3.sql no SQL Editor do Supabase. Rode npm run build e npx next start -p 3001.
+Teste com duas contas: publicar, curtir/descurtir, comentar, seguir/deixar de seguir, filtro Seguindo, notificações, exclusão de comentário pelo autor/admin. Confirme que outra conta comum não consegue excluir comentário alheio.
+Limites: comentários planos (sem respostas encadeadas), perfil resumido acessível pelo post, notificações na comunidade (atualização manual), últimas 100 mensagens por post e 50 notificações. Atualizar feed retorna à primeira página. Não altera histórico pessoal.
+Compilação completa e testes de banco não realizados neste ambiente.

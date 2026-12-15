@@ -1,0 +1,7 @@
+LuckFlix 1.1 - Consolidado desde TMDB Catalogo + Atendimento.
+Extrair sobre a instalacao 1.1 com layout final e migracoes anteriores de comunidade e notificacoes.
+Fazer backup do Supabase. Executar prisma/atendimento-1.1.sql (substitui feedback-1.1.sql; preserva registros anteriores).
+Nao requer Resend. Executar npm run build e npx next start -p 3001.
+Testar com duas contas e administrador antes de publicar.
+
+Categorias com icones SVG, selecao por radio acessivel e cores padronizadas. Notificacoes de atendimento continuam agrupadas.

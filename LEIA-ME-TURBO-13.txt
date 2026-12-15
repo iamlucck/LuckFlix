@@ -1,0 +1,5 @@
+LuckFlix 1.3 - Turbo Import (primeira entrega incremental)
+Base: 1.2 Etapa 1/2. Pare o servidor, preserve backup e extraia na raiz.
+Sem nova migracao SQL: requer importacao-12.sql previamente aplicada.
+Checkpoint de sincronizacao envia estados a cada 25 registros; snapshots completos ainda existem no inicio/fim e edicoes. Mantem formato anterior. Cache TMDB publico com TTL e cache de consultas na sessao; cinco trabalhadores na identificacao. Sincronizacao de historico ainda individual. Nao ha worker em segundo plano.
+Execute npm run build e npx next start -p 3001. Teste uma fila pequena e recupere a fila pausada antes de publicar. Nao use duas abas para a mesma tarefa. Nao foi testado em banco real. Para reverter, restaure os tres arquivos anteriores, sem apagar tabelas.
