@@ -13,7 +13,6 @@ html body { background:#0d0815; }
 .lf-accountbar .lf-profile-trigger { background:linear-gradient(145deg,#45166d,#21102f); border-color:#8050a8; }
 .lf-accountbar .lf-profile-menu,.lf-accountbar .lf-profile-menu.lf-profile-premium { background:linear-gradient(145deg,#2a163c,#160e23 60%)!important; border-color:#8550b0!important; box-shadow:0 12px 32px #0009,0 0 18px #8d2cce22; }
 .lf .lf-hero { border:1px solid #62368a; box-shadow:0 12px 28px #0005,0 8px 24px #9c22e32b; }
-.lf .lf-hero::after { content:""; position:absolute; inset:auto 0 0 auto; width:45%; height:65px; pointer-events:none; background:radial-gradient(ellipse 125% 140% at 0% -45%,transparent 76%,#a329e950 80%,#d74affbb 82%,transparent 87%); }
 .lf .lf-hero>div,.lf .lf-hero .lf-dots { z-index:1; }
 .lf button.lf-primary { background:linear-gradient(145deg,#c084fc,#8b2ce8)!important; color:#10051d!important; border-color:#d4a2ff!important; box-shadow:0 3px 14px #a12bef44; }
 .lf .lf-cover { background:#21152f; box-shadow:inset 0 0 0 1px #a855f733; }
@@ -23,3 +22,14 @@ html body { background:#0d0815; }
 .lf .lf-mobile-menu { background:linear-gradient(110deg,#28143b,#160e22); border-color:#69408b; }
 .lf .lf-premium-footer { border-color:#4b2a64; background:radial-gradient(ellipse at 50% 100%,#42126866,transparent 75%),#110b1b; }
 @media(max-width:760px) { .lf .lf-side::after { display:none; } .lf .lf-hero { box-shadow:0 7px 18px #9c22e329; } .lf .lf-main,.lf .lf-main[data-section="Início"] { background:radial-gradient(ellipse at 100% 0%,#39105c44,transparent 35%),#0d0815; } }
+/* Destaques e coleção compacta */
+.lf .lf-hero { position:relative; touch-action:pan-y; padding-bottom:64px; }
+.lf .lf-hero .lf-hero-controls { position:absolute; bottom:12px; right:14px; display:flex; align-items:center; gap:8px; width:auto; max-width:none; z-index:3; }
+.lf .lf-hero-controls button { display:grid; place-items:center; width:40px; height:40px; padding:0; border:1px solid #9665bc; border-radius:50%; background:#160d24e8; color:#fff; font-size:26px; line-height:1; cursor:pointer; }
+.lf .lf-hero-controls span { color:#fff; background:#160d24e8; padding:5px 8px; border-radius:12px; font-size:12px; }
+@media(min-width:761px){
+.lf .lf-home-collection { display:flex; overflow-x:auto; gap:14px; max-width:100%; min-width:0; padding-bottom:12px; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:#9566d5 #30243e; }
+.lf .lf-home-collection>.lf-poster { flex:0 0 clamp(130px,14vw,185px); min-width:0; scroll-snap-align:start; }
+.lf .lf-main[data-section="Início"] .lf-mobile-collection-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 20px; }
+.lf .lf-main[data-section="Início"] .lf-mobile-collection-actions button { border:1px solid #8050a8; border-radius:20px; padding:8px 16px; background:#28143b; color:#f5f0ff; cursor:pointer; }
+}
