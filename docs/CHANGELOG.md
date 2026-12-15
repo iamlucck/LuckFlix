@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.0.0-rc.6
+README institucional, identidade visual, badges, roadmap e checklist de lançamento. Sem alterações funcionais.
+
+## RC5.1 / RC5.2
+Correções de carregamento e interpretação das URLs PostgreSQL; criação de backup confirmada, restauração pendente.
+
 ## 1.0.0-rc.5
 Script integrado de backup, manifesto SHA-256 e guia de recuperação; restauração real pendente.
 
@@ -19,4 +25,4 @@ Consolidação de versão e proteção de arquivos locais.
 LuckAdmin, feedback, ações e navegação mobile, convites, perfil, avatares e selos da comunidade. A base final contém as integrações até 5.6.11; testes funcionais ainda necessários.
 
 ## Próximos marcos
-RC6 organização Git; Stable somente após validação de lançamento.
+Stable somente após validação de lançamento.
