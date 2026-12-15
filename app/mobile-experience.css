@@ -60,3 +60,15 @@
 .lf .lf-modal .lf-compact-community,.lf .lf-modal .lf-personal-activity{padding:12px;border:1px solid #49385e;border-radius:12px;background:#211a2c;margin:12px 0}
 .lf .lf-modal .lf-compact-community summary{min-height:44px;cursor:pointer;line-height:1.5}
 }
+/* 4.6.4 — consistent navigation glyphs and modal controls */
+.lf .lf-side nav button{align-items:center;gap:12px}
+.lf .lf-side nav button>svg{width:20px;height:20px;flex:0 0 20px;stroke-width:1.75;opacity:.85}
+.lf .lf-side nav button.active>svg{opacity:1;color:#e3ccff}
+.lf.lf-collapsed .lf-side nav button{justify-content:center}
+.lf .lf-modal>.lf-close,.lf .lf-modal>.lf-title-actions>summary{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;box-sizing:border-box;border:1px solid #b99ae540;border-radius:12px;background:#21182fee;color:#f3eaff;line-height:1;cursor:pointer;list-style:none}
+.lf .lf-modal>.lf-close{position:absolute;top:12px;right:12px;z-index:7}
+.lf .lf-modal>.lf-title-actions{position:absolute;top:12px;right:64px;margin:0;z-index:6}
+.lf .lf-modal>.lf-title-actions>summary::-webkit-details-marker{display:none}
+.lf .lf-modal>.lf-title-actions>summary svg{stroke-width:3}
+.lf .lf-modal>.lf-title-actions .lf-title-actions-body{right:0;max-width:calc(100vw - 84px)}
+@media(max-width:760px){.lf.lf-collapsed .lf-side nav button{justify-content:flex-start}.lf .lf-side nav button>svg{width:20px;height:20px;flex-basis:20px}.lf .lf-modal>.lf-close,.lf .lf-modal>.lf-title-actions{top:12px}}
