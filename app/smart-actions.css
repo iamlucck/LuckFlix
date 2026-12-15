@@ -1,0 +1,21 @@
+/* Title actions: scoped to the title dialog. */
+.lf .lf-modal>.lf-title-actions>summary{background:#211d2beF;border:1px solid #ffffff24;border-radius:12px;transition:background .15s,border-color .15s}
+.lf .lf-modal>.lf-title-actions[open]>summary,.lf .lf-modal>.lf-title-actions>summary:hover{background:#39304c;border-color:#a78bfa80}
+.lf .lf-modal>.lf-title-actions .lf-title-actions-body{position:absolute;top:calc(100% + 8px);right:0;left:auto;width:min(290px,calc(100vw - 88px));max-width:calc(100vw - 88px);max-height:65dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:8px;background:#1c1825;border:1px solid #ffffff24;border-radius:15px;box-shadow:0 16px 40px #0009;color:#eee8f5;scrollbar-width:thin;scrollbar-color:#625471 transparent}
+.lf .lf-title-actions:not([open])>.lf-title-actions-body{display:none}
+.lf .lf-title-actions-body .lf-mobile-action-heading{display:block;padding:8px 10px;color:#b8abc9;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;border:0}
+.lf .lf-modal .lf-title-actions-body .lf-actions{display:flex;flex-direction:column;gap:3px;margin:0;padding:0}
+.lf .lf-modal .lf-title-actions-body>button.lf-primary,.lf .lf-modal .lf-title-actions-body .lf-actions>button{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:44px;padding:9px 10px;margin:0;border:0!important;border-radius:8px;background:transparent!important;color:#eee8f5!important;box-shadow:none!important;text-align:left;font-size:13px;line-height:1.35;white-space:normal}
+.lf .lf-modal .lf-title-actions-body>button.lf-primary:first-of-type{background:#a78bfa19!important;color:#e0d4ff!important}
+.lf .lf-modal .lf-title-actions-body .lf-actions>button:hover,.lf .lf-modal .lf-title-actions-body>button.lf-primary:hover{background:#ffffff0d!important}
+.lf .lf-title-actions-body button>svg,.lf .lf-title-actions-body .lf-detail-management>summary>svg{width:18px;height:18px;flex:none;color:#b5a9c6}
+.lf .lf-title-actions-body .lf-action-status{display:grid;gap:7px;padding:10px 5px 5px;border-top:1px solid #ffffff12;color:#b8abc9;font-size:11px}
+.lf .lf-title-actions-body .lf-action-status select{width:100%;min-width:0;min-height:44px;border:1px solid #ffffff20;border-radius:9px;background:#25202f;color:#eee8f5;padding:8px;font-size:13px}
+.lf .lf-title-actions-body>.lf-detail-management{margin:0;padding:0;border:0;background:transparent;min-width:0}
+.lf .lf-title-actions-body>.lf-detail-management>summary{display:flex;align-items:center;gap:9px;min-height:44px;padding:9px 10px;list-style:none;cursor:pointer;font-size:13px;border-radius:8px}
+.lf .lf-title-actions-body>.lf-detail-management>summary::-webkit-details-marker{display:none}
+.lf .lf-title-actions-body>.lf-detail-management>summary>span{flex:1;min-width:0}
+.lf .lf-title-actions-body>.lf-detail-management[open]>summary>svg:last-child{transform:rotate(90deg)}
+.lf .lf-modal .lf-title-actions-body .lf-action-danger{border-top:1px solid #ffffff12;padding-top:5px;margin-top:3px}
+.lf .lf-modal .lf-title-actions-body .lf-action-danger>button,.lf .lf-title-actions-body .lf-action-danger>button>svg{color:#fda4af!important}
+.lf .lf-title-actions-body :is(button,summary,select):focus-visible{outline:2px solid #c4b5fd;outline-offset:-2px}
