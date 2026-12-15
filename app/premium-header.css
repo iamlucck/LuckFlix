@@ -14,3 +14,19 @@
 .lf-accountbar .lf-profile-trigger{background:#30223f;border:1px solid #58416e;border-radius:10px;box-shadow:none}
 .lf-main .lf-menu-search{display:flex!important;flex:initial;width:min(100%,680px);max-width:100%;margin:0 0 16px;box-sizing:border-box;grid-column:1/-1}
 @media(max-width:760px){.lf-accountbar .lf-header-slot{flex-wrap:wrap;gap:10px}.lf-accountbar button.lf-header-queue{flex:1 1 100%;margin-left:0}.lf-accountbar .lf-header-logo img{width:82px;height:42px}}
+
+/* Activity Mini Premium: scoped to the header, no extra row. */
+.lf-accountbar button.lf-mini-activity{display:flex;flex:0 1 auto;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:2px 4px;margin:0;border:0;background:transparent;box-shadow:none;color:#f3eaff;text-align:left;border-radius:8px;line-height:1.1;cursor:pointer}
+.lf-accountbar button.lf-mini-activity:hover{background:#b18ae90b}
+.lf-accountbar button.lf-mini-activity:focus-visible{outline:2px solid #b68af5;outline-offset:3px}
+.lf-mini-label{display:flex;gap:5px;align-items:center;font-size:10px;font-weight:650;letter-spacing:.055em;text-transform:uppercase;color:#c3a5ed;white-space:nowrap}
+.lf-mini-label>span{color:#a99bbd;font-weight:400}
+.lf-mini-metrics{display:flex;align-items:center;gap:12px}
+.lf-mini-metric{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}
+.lf-mini-metric+.lf-mini-metric{border-left:1px solid #b99ae526;padding-left:12px}
+.lf-mini-metric>svg{flex:none;width:19px;height:19px;color:#ba91f6}
+.lf-mini-metric>span{display:grid;gap:2px}
+.lf-mini-metric strong{font-size:19px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:#f3eaff}
+.lf-mini-metric small{font-size:10px;line-height:1.1;color:#b8a8cc;font-weight:400}
+@media(max-width:1000px){.lf-mini-metrics{gap:7px}.lf-mini-metric+.lf-mini-metric{padding-left:7px}.lf-mini-metric{gap:4px}.lf-mini-metric>svg{width:15px;height:15px}.lf-mini-metric strong{font-size:16px}}
+@media(max-width:520px){.lf-mini-metric>svg{display:none}.lf-mini-label{font-size:9px}.lf-mini-metric small{font-size:9px}}
