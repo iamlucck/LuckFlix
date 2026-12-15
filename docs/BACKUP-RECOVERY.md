@@ -1,11 +1,11 @@
 # Backup e recuperação — RC5
 
-Execute no Windows, na raiz do projeto, com Git e ferramentas PostgreSQL compatíveis com a versão do servidor. Configure PGHOST, PGPORT, PGUSER, PGDATABASE e PGPASSFILE com dados da conexão direta ou pooler de sessão do Supabase; não use pooler de transação. Proteja o arquivo de senha e não registre credenciais no Git. O script exige SSL, mas não verifica a identidade do servidor; configure verificação de certificado conforme o ambiente se necessária.
+Execute no Windows, na raiz do projeto, com Git e ferramentas PostgreSQL compatíveis com a versão do servidor. RC5.1 carrega DIRECT_URL (preferencial) ou DATABASE_URL de .env.postgres e .env, com prioridade do primeiro arquivo por chave. Também aceita variáveis de ambiente; sem URL, utiliza PGHOST, PGPORT, PGUSER, PGDATABASE e PGPASSFILE. Use conexão direta ou pooler de sessão do Supabase; não use pooler de transação. Proteja o arquivo de senha e não registre credenciais no Git. O script exige SSL, mas não verifica a identidade do servidor; configure verificação de certificado conforme o ambiente se necessária.
 
 Após registrar as alterações no Git, execute:
 
 ```powershell
-powershell -NoProfile -File .\scripts\backup-rc5.ps1 -Destination 'A:\Backups\LuckFlix' -RetentionDays 30
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\backup-rc5.ps1 -Destination 'A:\Backups\LuckFlix' -RetentionDays 30
 ```
 
 Use uma pasta privada, preferencialmente em volume cifrado, fora do repositório e sem links para dentro dele. O script não cifra arquivos. Cada execução bem-sucedida contém database.dump, repository.bundle e manifest.json (commit, data UTC, tamanhos e SHA-256). Pastas .partial indicam falha; não são backups aprovados. O bundle contém refs e histórico Git, inclusive possíveis segredos antigos, mas não arquivos ignorados ou alterações locais. O dump cobre o banco acessível à conta utilizada, não serviços externos, configurações Vercel, segredos, cron externo ou objetos inacessíveis. Preserve configurações e credenciais separadamente em cofre seguro. O dump e bundle não são uma captura atômica conjunta; evite deploys e mudanças durante a execução.
