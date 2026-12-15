@@ -13,3 +13,5 @@
 }
 @media(max-width:360px){.lf-mini-metric small{font-size:9px}.lf-mini-metric strong{font-size:14px}.lf-mini-label{letter-spacing:0}.lf-accountbar .lf-header-logo img{width:62px}.lf .lf-stats{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.lf .lf-mobile-menu,.lf .lf-poster,.lf .lf-continue-card{transition:none}}
+.lf-mobile-collection-actions{display:none}
+@media(max-width:760px){.lf .lf-mobile-collection-actions{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 24px}.lf-mobile-collection-actions small{color:#bba9d0}.lf .lf-mobile-collection-actions button{width:100%;min-height:44px;border:1px solid #654b85;border-radius:10px;background:#30223f;color:#eee5ff;padding:10px 14px;font-weight:600}.lf .lf-module-heading{scroll-margin-top:16px}}
