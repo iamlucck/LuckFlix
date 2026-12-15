@@ -1,0 +1,8 @@
+'use client';
+import {useEffect,useState} from 'react';
+import './smart-feedback.css';
+type Kind='success'|'error'|'info';
+type Notice={id:number;kind:Kind;message:string};
+let sequence=0;
+export function notify(kind:Kind,message:string){if(typeof window!=='undefined'&&message)window.dispatchEvent(new CustomEvent('lf-smart-feedback',{detail:{id:++sequence,kind,message}}));}
+export function SmartFeedback(){const [items,setItems]=useState<Notice[]>([]);useEffect(()=>{const timers=new Map<number,ReturnType<typeof setTimeout>>();function receive(event:Event){const item=(event as CustomEvent<Notice>).detail;setItems(old=>[...old.filter(x=>x.message!==item.message),item].slice(-4));if(item.kind!=='error')timers.set(item.id,setTimeout(()=>{setItems(old=>old.filter(x=>x.id!==item.id));timers.delete(item.id);},6500));}window.addEventListener('lf-smart-feedback',receive);return()=>{window.removeEventListener('lf-smart-feedback',receive);timers.forEach(clearTimeout);};},[]);return <div className="lf-smart-feedback">{items.map(item=><div key={item.id} className={'lf-smart-toast '+item.kind} role={item.kind==='error'?'alert':'status'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/>{item.kind==='success'?<path d="m8 12 3 3 5-6"/>:<path d="M12 7v6m0 3h.01"/>}</svg><div><strong>{item.kind==='success'?'Tudo certo':item.kind==='error'?'Atenção':'Informação'}</strong><span>{item.message}</span></div><button type="button" aria-label="Fechar notificação" onClick={()=>setItems(old=>old.filter(x=>x.id!==item.id))}>×</button></div>)}</div>;}
