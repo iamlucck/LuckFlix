@@ -12,6 +12,7 @@ import "./luckflix.css";
 import "./premium-header.css";
 import "./mobile-experience.css";
 import "./premium-footer.css";
+import "./cinematic-theme.css";
 import HeaderQueue from "./header-queue";
 import HistoryPanel from "./history-panel";
 import Availability, {load} from "./availability";
