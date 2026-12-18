@@ -1,13 +1,14 @@
-.lf-patches{display:grid;gap:16px;max-width:850px;width:100%;min-width:0;margin:0 auto 28px;color:#eee8f6}
-.lf-patches-intro,.lf-patch{background:#191321;border:1px solid #392d49;border-radius:16px;padding:clamp(16px,3vw,26px);min-width:0;overflow-wrap:anywhere}
-.lf-patches-intro{background:linear-gradient(125deg,#302044,#191321);border-color:#624584;display:grid;gap:8px}
-.lf-patches-intro>span,.lf-patch-top{font-size:.78rem;color:#c6a6f3;font-weight:700;letter-spacing:.035em}
-.lf-patches-intro>strong{font-size:clamp(1.5rem,4vw,2rem)}
-.lf-patches-intro p,.lf-patch-foot{margin:0;color:#bfb1ce;font-size:.9rem}
-.lf-patch-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.lf-patch-current{color:#b9e6c9;background:#20392e;padding:4px 9px;border-radius:20px;letter-spacing:0}
-.lf-patch h2{font-size:1.25rem;margin:12px 0 16px;color:inherit}
-.lf-patch-group h3{font-size:.85rem;color:#c6a6f3;margin:12px 0 6px}
-.lf-patch-group ul{padding-left:20px;margin:0;display:grid;gap:7px;font-size:.9rem;line-height:1.5;color:#e0d6ea}
-.lf-patch-group li::marker{color:#a77cde}
-.lf-patch-foot{text-align:center;padding:8px}
+.lf .lf-patches{display:grid;gap:22px;width:100%;max-width:980px;min-width:0;margin:0 auto 32px;color:#eee8f6}
+.lf .lf-patches .lf-patches-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,3vw,30px);border:1px solid #58416f;border-radius:20px;background:linear-gradient(120deg,#302044,#191321);margin:0;min-height:0}
+.lf-patch-eyebrow,.lf-patch-number{color:#c6a6f3;font-size:.76rem;font-weight:700;letter-spacing:.045em}
+.lf .lf-patches h1{font-size:clamp(1.45rem,3vw,2rem);margin:8px 0;color:inherit;line-height:1.2}
+.lf .lf-patches p{margin:0;color:#bfb1ce;font-size:.87rem;line-height:1.5}
+.lf-patch-version{display:grid;gap:5px;flex-shrink:0;padding:14px 18px;border:1px solid #624584;border-radius:14px;background:#251a34}
+.lf-patch-version span{font-size:.75rem;color:#c6a6f3}.lf-patch-version strong{font-size:1.25rem}
+.lf .lf-patches .lf-patch-heading{display:flex;justify-content:space-between;align-items:center;font-size:1rem;margin:0;gap:8px}.lf-patch-heading span{font-size:.75rem;color:#bfb1ce;font-weight:400}
+.lf-patch-timeline{display:grid;gap:14px;border-left:1px solid #503c65;margin-left:7px;padding-left:20px;min-width:0}
+.lf .lf-patches .lf-patch{position:relative;background:#191321;border:1px solid #392d49;border-radius:14px;min-width:0;margin:0;padding:0;overflow:visible}
+.lf-patch:before{content:"";position:absolute;left:-26px;top:26px;width:10px;height:10px;border-radius:50%;background:#a77cde;border:2px solid #21172e}
+.lf .lf-patch>summary{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;list-style:none;min-width:0}.lf-patch>summary::-webkit-details-marker{display:none}.lf-patch>summary>div{flex:1;min-width:0}.lf .lf-patch h3{font-size:1rem;margin:5px 0 0;overflow-wrap:anywhere;color:inherit}.lf-patch-current{font-size:.7rem;color:#d5b9fa;background:#38254e;border-radius:20px;padding:5px 9px;white-space:nowrap}.lf-patch-chevron{color:#c6a6f3;font-size:1.25rem}.lf-patch[open] .lf-patch-chevron{transform:rotate(180deg)}
+.lf-patch-body{border-top:1px solid #392d49;padding:16px 20px;display:grid;gap:16px}.lf .lf-patch-group h4{font-size:.8rem;color:#c6a6f3;margin:0 0 8px}.lf .lf-patch-group ul{list-style:disc;padding-left:18px;margin:0;display:grid;gap:7px;color:#e0d6ea;font-size:.88rem;line-height:1.55}.lf-patch-group li::marker{color:#a77cde}.lf-patch-foot{text-align:center;padding:8px}.lf-patch summary:focus-visible{outline:2px solid #b995ef;outline-offset:3px;border-radius:12px}
+@media(max-width:600px){.lf .lf-patches{gap:16px}.lf .lf-patches .lf-patches-intro{align-items:stretch;flex-direction:column;gap:14px}.lf-patch-version{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}.lf-patch-timeline{padding-left:13px}.lf-patch:before{left:-19px}.lf .lf-patch>summary,.lf-patch-body{padding:13px}.lf-patch-current{white-space:normal;text-align:center}}
