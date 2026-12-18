@@ -1,0 +1,28 @@
+.lf .lf-city-picker{display:grid;gap:8px;padding:12px;border:1px solid #49355e;border-radius:12px;background:#191320;min-width:0;max-width:520px}.lf .lf-city-picker input{width:100%;min-width:0;box-sizing:border-box}.lf .lf-city-picker small,.lf .lf-cinema-sessions small{color:#bdb0ce;font-size:12px}.lf .lf-city-results{display:grid;gap:4px;max-height:260px;overflow-y:auto}.lf .lf-city-results button{display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:44px;padding:8px 12px;background:#241a30;border:1px solid #40304f;border-radius:8px;color:inherit;box-shadow:none}.lf .lf-cinema-sessions{display:grid;gap:8px;min-width:0}.lf .lf-cinema-sessions p{font-size:12px;line-height:1.5;margin:0;color:#bdb0ce}.lf .lf-cinema-sessions a{color:#c4a0ff;font-size:13px;overflow-wrap:anywhere}.lf .lf-cinema-sessions h3{margin:0}
+
+/* Floating city selector: portal avoids clipping by the application layout. */
+.lf-city-overlay{position:fixed;inset:0;z-index:10000;background:rgba(8,5,13,.28);color:#f5efff;font:inherit}
+.lf-city-popover{position:absolute;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #59436e;border-radius:16px;background:#201729;box-shadow:0 16px 48px #08050d99;box-sizing:border-box}
+.lf-city-popover .lf-city-picker{display:grid;gap:10px;padding:16px;box-sizing:border-box;min-width:0}
+.lf-city-popover label{font-size:14px;font-weight:600;padding-right:32px}
+.lf-city-popover input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #514064;border-radius:9px;background:#15101d;color:#fff;font:inherit;font-size:16px}
+.lf-city-popover input:focus-visible,.lf-city-popover button:focus-visible{outline:2px solid #bc9ae9;outline-offset:2px}
+.lf-city-popover small{color:#bdb0ce;font-size:12px;line-height:1.4}
+.lf-city-popover .lf-city-results{display:grid;gap:3px;max-height:min(260px,35dvh);overflow:auto;scrollbar-width:thin;scrollbar-color:#59436e transparent}
+.lf-city-popover .lf-city-results button,.lf-city-popover .lf-city-picker>button{display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#f5efff;font:inherit;font-size:13px;cursor:pointer}
+.lf-city-popover .lf-city-results button:hover{background:#39264b}
+.lf-city-popover button:disabled{opacity:.5;cursor:default}
+.lf-city-close{position:absolute;right:10px;top:8px;width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#c9b9da;font-size:24px;cursor:pointer}
+@media(max-width:760px){.lf-city-overlay{display:grid;place-items:center;padding:12px;box-sizing:border-box;background:rgba(8,5,13,.62)}.lf-city-popover{position:relative;top:auto!important;right:auto!important;width:min(380px,100%);max-height:calc(100dvh - 32px)}}
+
+.lf .lf-cinema-sessions .lf-cinema-booking{display:inline-flex;align-items:center;justify-content:center;justify-self:start;max-width:100%;box-sizing:border-box;min-height:44px;padding:9px 14px;border:1px solid #624581;border-radius:9px;background:#30213f;color:#eadcff;font-weight:600;text-decoration:none}.lf .lf-cinema-sessions .lf-cinema-booking:hover{background:#41295a}.lf .lf-cinema-sessions a:focus-visible{outline:2px solid #c4a0ff;outline-offset:3px}@media(max-width:760px){.lf .lf-cinema-sessions .lf-cinema-booking{justify-self:stretch}}
+
+/* Compact cinema availability panel; city picker remains unchanged. */
+.lf .lf-detail-availability.lf-cinema-sessions{padding:12px;gap:6px;min-width:0;box-sizing:border-box}
+.lf .lf-cinema-session-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.lf .lf-cinema-session-icon{color:#bc98ef;flex:none}
+.lf .lf-cinema-session-label{flex:1 1 100px;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.lf .lf-cinema-session-label h3{font-size:14px;line-height:1.3;margin:0}
+.lf .lf-cinema-sessions .lf-cinema-booking{flex:none;min-height:44px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.lf .lf-cinema-sessions .lf-cinema-city-link{font-size:11px;line-height:1.4;justify-self:start;padding:4px 0;color:#bda0e8}
+@media(max-width:360px){.lf .lf-cinema-session-row{gap:7px}.lf .lf-cinema-sessions .lf-cinema-booking{padding-inline:8px}}

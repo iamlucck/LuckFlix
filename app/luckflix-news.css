@@ -1,0 +1,33 @@
+/* LuckFlix News — isolated single-surface announcement */
+.lf .lf-main[data-section="Início"] > .lf-news {
+ box-sizing:border-box; width:100%; min-width:0; margin:0 0 12px; padding:8px 12px;
+ border:1px solid #49345e; border-radius:14px; background:linear-gradient(110deg,#271a36,#1b1525 75%);
+ color:#eee8f6; box-shadow:none;
+}
+.lf .lf-news .lf-news-row {display:flex;align-items:center;gap:4px;min-width:0;}
+.lf .lf-main .lf-news button.lf-news-link,.lf .lf-main .lf-news button.lf-news-close,.lf .lf-main .lf-news .lf-news-footer button {
+ appearance:none; border:0!important; background:transparent!important; box-shadow:none!important; margin:0; transform:none; text-decoration:none; color:inherit; cursor:pointer;
+}
+.lf .lf-main .lf-news button.lf-news-link {display:flex;align-items:center;gap:12px;flex:1;min-width:0;width:auto;min-height:44px;padding:2px 0;text-align:left;border-radius:8px;}
+.lf .lf-news .lf-news-icon {display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:#39234f;color:#c4a0ff;}
+.lf .lf-news .lf-news-copy {display:grid;gap:2px;flex:1;min-width:0;}
+.lf .lf-news .lf-news-copy small {font-size:10px;line-height:1.3;letter-spacing:.06em;color:#c4a0ff;font-weight:650;}
+.lf .lf-news .lf-news-copy strong {font-size:14px;line-height:1.3;color:#f4effa;font-weight:650;}
+.lf .lf-news .lf-news-copy > span {font-size:12px;line-height:1.4;color:#c6bbd5;overflow-wrap:anywhere;}
+.lf .lf-news .lf-news-arrow {flex:none;color:#b99be8;margin-inline:4px;}
+.lf .lf-main .lf-news button.lf-news-close {display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;font-size:19px;color:#b7a8c8;border-radius:8px;}
+.lf .lf-main .lf-news button:hover {color:#fff;}
+.lf .lf-main .lf-news button:focus-visible {outline:2px solid #bd9af5;outline-offset:2px;}
+.lf .lf-news .lf-news-footer {display:flex;align-items:center;justify-content:space-between;margin-top:2px;gap:8px;}
+.lf .lf-news .lf-news-footer>div {display:flex;align-items:center;gap:4px;}
+.lf .lf-main .lf-news .lf-news-footer button {color:#d4baff;font-size:11px;min-height:28px;padding:0 4px;}
+.lf .lf-news .lf-news-footer>div button::after {content:"";display:block;width:5px;height:4px;border-radius:4px;background:#685578;}
+.lf .lf-news .lf-news-footer>div button[aria-current=true]::after {width:14px;background:#bd9af5;}
+@media(max-width:760px){
+ .lf .lf-main[data-section="Início"] > .lf-news {padding:8px;margin-bottom:10px;border-radius:12px;}
+ .lf .lf-main .lf-news button.lf-news-link {gap:8px;}
+ .lf .lf-news .lf-news-icon {flex-basis:34px;width:34px;height:34px;border-radius:9px;}
+ .lf .lf-news .lf-news-arrow {display:none;}
+ .lf .lf-news .lf-news-copy strong {font-size:13px;}
+ .lf .lf-news .lf-news-copy > span {font-size:11px;}
+}
