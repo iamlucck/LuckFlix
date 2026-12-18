@@ -143,3 +143,68 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   box-shadow:none; color:#cbb9df; font-size:13px; line-height:1.5;
   max-width:100%; overflow-wrap:anywhere;
 }
+
+/* Paint artwork and border on the same box; no separate clipping layer. */
+.lf .lf-main[data-section="Início"] .lf-hero {
+  position:relative; isolation:auto; overflow:hidden; border-radius:20px;
+  border:1px solid #514064; background-color:#191320;
+  background-origin:padding-box; background-clip:padding-box;
+  background-size:cover; background-position:center 35%; background-repeat:no-repeat;
+  box-shadow:none; clip-path:none; transform:none;
+}
+.lf .lf-main[data-section="Início"] .lf-hero > .lf-hero-content {
+  position:relative; width:100%; min-width:0; max-width:none;
+  display:flex; flex-direction:column; gap:12px;
+}
+.lf-hero-copy {min-width:0; width:100%; max-width:560px;}
+
+/* Single contour, without a second inset outline. */
+.lf .lf-main[data-section="Início"] .lf-hero {
+  border:1px solid #514064; border-radius:20px;
+  background-origin:border-box; background-clip:border-box;
+  overflow:hidden; isolation:isolate; box-shadow:none;
+}
+.lf .lf-main[data-section="Início"] .lf-hero::after { content:none; }
+/* Shared shell: include gutters in the viewport width and space every tab
+   from the account header. Keep scrolling local to horizontal shelves. */
+.lf, .lf.lf-collapsed {
+  box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0;
+  margin-inline: 0; padding: 16px 16px 16px;
+}
+.lf > .lf-main[data-section] {
+  box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0;
+  padding: 0 0 24px; align-self: start;
+}
+.lf > .lf-main[data-section] > :not(.lf-overlay):not(.lf-review-overlay) {
+  min-width: 0; max-width: 100%;
+}
+.lf .lf-main .lf-shelf, .lf .lf-main .lf-continue,
+.lf .lf-main .lf-shelf .lf-grid, .lf .lf-main .lf-continue-grid,
+.lf .lf-main .lf-home-collection {
+  min-width: 0; max-width: 100%; box-sizing: border-box;
+}
+.lf .lf-main .lf-shelf .lf-grid, .lf .lf-main .lf-continue-grid,
+.lf .lf-main .lf-home-collection { overflow-x: auto; }
+@media (max-width: 760px) {
+  .lf, .lf.lf-collapsed { padding: 12px 12px 12px; margin-inline: 0; }
+}
+
+/* Mobile polish — keep the corrected global background and desktop untouched. */
+@media (max-width:760px) {
+  .lf-accountbar { box-sizing:border-box; margin:0 0 0; padding:6px 12px 8px; gap:4px 8px; border-radius:0; background:#170e23; }
+  .lf-accountbar .lf-header-logo img { width:100px; height:38px; }
+  .lf-accountbar button.lf-mini-activity { box-sizing:border-box; min-height:44px; padding:6px 0 2px; gap:5px; border-top:1px solid #b99ae51c; background:transparent; box-shadow:none; }
+  .lf-accountbar .lf-mini-label { font-size:10px; letter-spacing:.04em; padding-inline:4px; }
+  .lf-accountbar .lf-mini-metrics { gap:6px; }
+  .lf-accountbar .lf-mini-metric { justify-content:center; gap:6px; }
+  .lf-accountbar .lf-mini-metric+.lf-mini-metric { border-left:0; padding-left:0; }
+  .lf-accountbar .lf-mini-metric strong { font-size:17px; }
+  .lf-accountbar .lf-mini-metric small { font-size:11px; }
+  .lf, .lf.lf-collapsed { padding:10px 12px 12px; }
+  .lf > .lf-main[data-section] { padding:0 0 24px; }
+  .lf .lf-main[data-section="Início"] .lf-hero { border-radius:16px; padding:16px 14px 8px; gap:8px; }
+  .lf .lf-main[data-section="Início"] .lf-hero > .lf-hero-content { gap:8px; }
+  .lf .lf-main[data-section="Início"] .lf-hero h2 { font-size:clamp(23px,6.5vw,30px); line-height:1.15; }
+  .lf .lf-main[data-section="Início"] .lf-heading h2 { font-size:18px; line-height:1.3; }
+  .lf .lf-main[data-section="Início"] .lf-home-collection { gap:10px; }
+}
