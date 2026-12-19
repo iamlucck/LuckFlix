@@ -4,7 +4,7 @@ import { tmdb } from "@/lib/tmdb";
 async function handleGET(){
  try {
   const data=await tmdb("watch/providers/movie",{language:"pt-BR",watch_region:"BR"});
-  const ids:Record<string,number[]>={Netflix:[8],"Disney+":[337],Max:[1899,384],"Prime Video":[119],Globoplay:[307]};
+  const ids:Record<string,number[]>={Netflix:[8],"Disney+":[337],Max:[1899,384],"Prime Video":[119],Globoplay:[307],"Apple TV":[350],"Paramount+":[531],Crunchyroll:[283],MUBI:[11]};
   const providers=data.results as {provider_id:number;logo_path:string}[];
   const logos:Record<string,string>={};
   for(const [name,values] of Object.entries(ids)){

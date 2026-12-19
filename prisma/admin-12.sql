@@ -1,3 +1,0 @@
-BEGIN;
-ALTER TABLE public.lfaccount ADD COLUMN IF NOT EXISTS istest boolean NOT NULL DEFAULT false;
-COMMIT;

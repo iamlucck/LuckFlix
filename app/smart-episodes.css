@@ -9,3 +9,10 @@
 .lf-smart-episodes .lf-quick-row span{display:grid;gap:4px;min-width:0}.lf-smart-episodes .lf-quick-row strong{font-size:13px;overflow-wrap:anywhere}.lf-smart-episodes .lf-quick-row button{min-height:44px;min-width:64px;color:#e3c9ff}
 @media(min-width:701px){.lf-smart-episodes .lf-quick-next{grid-template-columns:minmax(0,1fr) auto;align-items:center}.lf-smart-episodes .lf-quick-next small{grid-column:1/-1}.lf-smart-episodes .lf-quick-next button{width:auto}}
 @media(max-width:700px){.lf-smart-episodes .lf-episode-settings{display:grid;grid-template-columns:minmax(0,1fr)}.lf-smart-episodes .lf-episode-settings input,.lf-smart-episodes .lf-episode-settings select{width:100%;min-width:0;min-height:44px}.lf-smart-episodes .lf-episode button{min-height:44px;min-width:44px}}
+
+.lf-smart-episodes .lf-episode-history summary{cursor:pointer;font-size:12px;color:#cbb4e8;margin-top:6px}
+.lf-smart-episodes .lf-season-tools{flex-wrap:wrap;gap:8px}
+.lf-smart-episodes .lf-season-tools progress{width:100%;height:6px;accent-color:#b69aff}
+.lf-smart-episodes .lf-episode.is-seen .lf-watch-button{color:#a8e6c1;border-color:#47765d;background:#183329}
+.lf-smart-episodes .lf-through{font-size:11px;min-height:44px}
+@media(max-width:768px){.lf .lf-main[data-section="Início"] .lf-continue:not([hidden]){display:block;min-width:0;max-width:100%}.lf .lf-main[data-section="Início"] .lf-continue-grid{display:grid;grid-auto-flow:column;grid-auto-columns:min(88%,320px);overflow-x:auto;min-width:0;max-width:100%;scroll-snap-type:x proximity}.lf .lf-continue-card{scroll-snap-align:start}.lf-smart-episodes .lf-episode{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center}.lf-smart-episodes .lf-through,.lf-smart-episodes .lf-rewatch{grid-column:3}.lf-smart-episodes .lf-episode-info{min-width:0;overflow-wrap:anywhere}}

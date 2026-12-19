@@ -8,10 +8,10 @@ export async function tmdb(path: string, params: Record<string, string> = {}) {
   const url = new URL(`https://api.themoviedb.org/3/${path}`);
   url.search = new URLSearchParams({ language: "pt-BR", ...params }).toString();
   // Only public TMDB metadata is cached; never account data or import/search responses.
-  const ttl = /^discover\/(movie|tv)$/.test(path) ? 21600 : /^(movie|tv)\/popular$/.test(path) ? 21600
+  const ttl = /^search\/(tv|multi)$/.test(path) ? 3600 : /^discover\/(movie|tv)$/.test(path) ? 21600 : /^(movie|tv)\/popular$/.test(path) ? 21600
     : /^(movie|tv)\/\d+\/watch\/providers$/.test(path) ? 21600
     : /^watch\/providers\/(movie|tv)$/.test(path) ? 86400
-    : /^tv\/\d+$/.test(path) ? 21600 : 0;
+    : /^(movie|tv)\/\d+$/.test(path) || /^tv\/\d+\/season\/\d+$/.test(path) ? 21600 : 0;
   const response = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, ...(ttl ? { next: { revalidate: ttl } } : { cache: "no-store" as const }), signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new TmdbError(response.status === 404 ? 404 : response.status === 429 ? 429 : 502, `TMDB retornou HTTP ${response.status}. Verifique a configuracao ou tente novamente.`);
   return response.json();

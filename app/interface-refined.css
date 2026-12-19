@@ -1,0 +1,33 @@
+/* Shared interaction refinement. Keep layout, theme backgrounds and overlays intact. */
+.lf :is(.lf-form,.lf-search,.lf-actions,.lf-watch-form) {gap:10px;}
+.lf :is(.lf-form,.lf-search,.lf-watch-form) > :is(input,select,button) {min-height:40px; border-radius:9px; min-width:0;}
+.lf :is(.lf-form,.lf-actions,.lf-watch-form) button {font-weight:600; line-height:1.35;}
+.lf :is(.lf-form,.lf-search,.lf-actions,.lf-watch-form) :is(button,input,select):focus-visible {outline:2px solid #c4a5ff;outline-offset:2px;}
+.lf :is(.lf-form,.lf-watch-form) button.lf-primary {background:#7045a3!important;color:#fff!important;border-color:#926bc1!important;box-shadow:none;}
+.lf :is(.lf-form,.lf-actions,.lf-watch-form) button:disabled {opacity:.55;cursor:not-allowed;}
+.lf .lf-modal .lf-detail-group {padding:12px 14px;border-radius:12px;}
+.lf .lf-modal .lf-detail-group > summary {display:flex;align-items:center;gap:9px;min-height:32px;cursor:pointer;list-style:none;}
+.lf .lf-modal .lf-detail-group > summary::-webkit-details-marker {display:none;}
+.lf .lf-modal .lf-detail-group > summary::after {content:"";width:7px;height:7px;border-right:1.5px solid #c4a5ed;border-bottom:1.5px solid #c4a5ed;transform:rotate(45deg);margin-left:auto;flex-shrink:0;}
+.lf .lf-modal .lf-detail-group[open] > summary::after {transform:rotate(225deg);}
+.lf .lf-modal #lf-title-history {padding:12px 14px;}
+.lf .lf-modal #lf-title-history > .lf-detail-group {background:transparent;border:0;border-top:1px solid #a68bc326;border-radius:0;padding:10px 0;margin:0!important;box-shadow:none;}
+.lf .lf-modal #lf-title-history > .lf-detail-group:last-child {padding-bottom:0;}
+.lf .lf-modal #lf-title-history > .lf-quick-watch {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;}
+.lf .lf-modal .lf-quick-watch h3 {font-size:14px;margin:0;}
+.lf .lf-modal .lf-quick-watch .lf-history-import {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;font-size:12px;padding:6px 9px;}
+.lf .lf-modal .lf-history-import svg {width:15px;height:15px;}
+.lf .lf-modal .lf-quick-watch :is(.lf-form,small) {grid-column:1/-1;margin:0;}
+.lf .lf-modal .lf-quick-watch .lf-form {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;}
+.lf .lf-modal .lf-quick-watch .lf-form select {width:100%;}
+.lf .lf-modal #lf-title-history > details[open] > summary {margin-bottom:10px!important;}
+.lf .lf-modal #lf-title-history p {line-height:1.5;}
+@media(max-width:760px){
+ .lf :is(.lf-form,.lf-search,.lf-watch-form) > :is(input,select,button) {min-height:44px;}
+ .lf .lf-modal #lf-title-history {padding:10px 12px;}
+ .lf .lf-modal .lf-quick-watch .lf-form {grid-template-columns:minmax(0,1fr);}
+ .lf .lf-modal .lf-quick-watch .lf-form > * {width:100%;}
+ .lf .lf-modal .lf-quick-watch .lf-history-import {min-height:44px;}
+ .lf .lf-modal #lf-title-history > details > summary {min-height:44px;}
+ .lf .lf-modal #lf-title-history > .lf-detail-group {padding:6px 0;}
+}

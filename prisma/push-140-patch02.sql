@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE public.lfpushdevice ADD COLUMN IF NOT EXISTS p256dh text, ADD COLUMN IF NOT EXISTS auth text;
+COMMIT;

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   description: "Sua biblioteca pessoal de filmes e séries.",
 };
 
-export const viewport: Viewport = { themeColor: "#160d20" };
+export const viewport: Viewport = { themeColor: "#160d20", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

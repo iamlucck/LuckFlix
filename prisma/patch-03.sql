@@ -1,0 +1,10 @@
+BEGIN;
+ALTER TABLE public.lfpost ADD COLUMN IF NOT EXISTS activitykey text;
+ALTER TABLE public.lfpost ADD COLUMN IF NOT EXISTS activityview boolean NOT NULL DEFAULT false;
+CREATE UNIQUE INDEX IF NOT EXISTS lfpost_activitykey_unique ON public.lfpost(activitykey);
+CREATE TABLE IF NOT EXISTS public.lfpushlog(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, actor text NOT NULL, recipient text NOT NULL, title text NOT NULL, accepted integer NOT NULL, failed integer NOT NULL, createdat timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS public.lfpushrule(event text PRIMARY KEY, enabled boolean NOT NULL DEFAULT true);
+ALTER TABLE public.lfpushlog ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.lfpushrule ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.lfpushlog,public.lfpushrule FROM PUBLIC,anon,authenticated;
+COMMIT;

@@ -1,0 +1,253 @@
+/* Keep phone layouts readable, including touch devices with a wide CSS viewport. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 768px), (max-width: 1024px) and (pointer: coarse) and (orientation: portrait) {
+  .lf { min-width: 0; max-width: 100%; }
+  .lf .lf-main { min-width: 0; max-width: 100%; }
+  .lf .lf-overlay:has(>.lf-modal) { position: fixed; inset: 0; padding: 0; display: flex; align-items: stretch; justify-content: center; }
+  .lf .lf-overlay>.lf-modal { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; box-sizing: border-box; border-radius: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 16px; padding: max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); font-size: 16px; line-height: 1.5; }
+  .lf .lf-modal .lf-detail { display: grid; grid-template-columns: clamp(96px,28vw,150px) minmax(0,1fr); gap: 14px; padding: 60px 0 12px; margin: 0 0 16px; min-height: 0; align-items: start; }
+  .lf .lf-modal .lf-detail>img { width: 100%; max-width: 100%; aspect-ratio: 2/3; object-fit: cover; grid-column: 1; grid-row: 1; }
+  .lf .lf-modal .lf-detail-copy { display: contents; }
+  .lf .lf-modal .lf-detail-copy>.lf-detail-heading { grid-column: 2; grid-row: 1; min-width: 0; overflow-wrap: anywhere; }
+  .lf .lf-modal .lf-detail-copy>:not(.lf-detail-heading) { grid-column: 1/-1; min-width: 0; max-width: 100%; }
+  .lf .lf-modal .lf-detail-heading h2 { font-size: clamp(22px,5vw,30px); line-height: 1.2; }
+  .lf .lf-modal .lf-detail-copy>.lf-detail-synopsis, .lf .lf-modal .lf-detail p { font-size: 16px; line-height: 1.6; }
+  .lf .lf-modal .lf-detail-heading>small, .lf .lf-modal small { font-size: 13px; }
+  .lf .lf-modal .lf-detail-availability-source { font-size: 12px!important; }
+  .lf .lf-modal label, .lf .lf-modal h3 { font-size: 16px; }
+  .lf .lf-modal input:not([type=checkbox]):not([type=radio]), .lf .lf-modal select, .lf .lf-modal textarea { font-size: 16px; min-height: 44px; max-width: 100%; box-sizing: border-box; }
+  .lf .lf-modal button, .lf .lf-modal .lf-title-actions-body summary { min-height: 44px; font-size: 14px; }
+  .lf .lf-modal>.lf-close, .lf .lf-modal>.lf-title-actions>summary { width: 44px; height: 44px; min-width: 44px; }
+  .lf .lf-modal>.lf-close svg, .lf .lf-modal>.lf-title-actions>summary svg { width: 20px; height: 20px; }
+  .lf .lf-modal .lf-form, .lf .lf-modal .lf-movie-summary { grid-template-columns: minmax(0,1fr); }
+  .lf .lf-modal .lf-episode { flex-wrap: wrap; min-width: 0; }
+  .lf .lf-modal .lf-episode-info { min-width: 0; overflow-wrap: anywhere; }
+  .lf .lf-modal .lf-availability-list { flex-wrap: wrap; }
+  body:has(.lf-overlay>.lf-modal) { overflow: hidden; }
+}
+
+/* Compact highlight carousel: isolate controls from generic button styling. */
+@media (max-width: 768px), (max-width: 1024px) and (pointer: coarse) and (orientation: portrait) {
+  .lf .lf-main[data-section="Início"] .lf-hero { min-height: 280px; padding: 20px 16px 12px; }
+  .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls {
+    display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center;
+    justify-content: center; align-self: center; position: relative; inset: auto;
+    width: 100%; max-width: 280px; min-width: 0; gap: 4px; padding: 0; margin: 8px 0 0;
+  }
+  .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls > button {
+    flex: 0 0 44px; width: 44px; min-width: 44px; height: 44px; min-height: 44px;
+    padding: 0; margin: 0; display: grid; place-items: center; border-radius: 50%;
+    background: transparent; border: 1px solid transparent; box-shadow: none;
+  }
+  .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls .lf-hero-indicators {
+    display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center;
+    justify-content: center; flex: 0 1 auto; min-width: 0; gap: 0;
+  }
+  .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls .lf-hero-indicators > button {
+    display: grid; place-items: center; flex: 0 1 18px; width: 18px; min-width: 0;
+    height: 44px; min-height: 44px; padding: 0; margin: 0; border: 0;
+    border-radius: 0; background: transparent; box-shadow: none;
+  }
+  .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls .lf-hero-indicators > button::after {
+    content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: #b5aabd99;
+  }
+  .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls .lf-hero-indicators > button.active::after {
+    width: 8px; height: 8px; background: #c084fc;
+  }
+}
+
+/* Compact title activity cards; scoped to the detail modal. */
+.lf .lf-modal #lf-title-history,
+.lf .lf-modal .lf-personal-activity,
+.lf .lf-modal .lf-compact-community {
+  box-sizing:border-box; min-width:0; margin:10px 0; padding:12px;
+  border:1px solid #b99ae526; border-radius:12px; background:#211a2c;
+}
+.lf .lf-modal #lf-title-history>summary,
+.lf .lf-modal .lf-compact-community>summary,
+.lf .lf-modal .lf-personal-more>summary {
+  display:flex; align-items:center; gap:10px; min-height:44px; padding:0;
+  list-style:none; cursor:pointer; line-height:1.4; font-size:14px;
+}
+.lf .lf-modal #lf-title-history>summary::-webkit-details-marker,
+.lf .lf-modal .lf-compact-community>summary::-webkit-details-marker,
+.lf .lf-modal .lf-personal-more>summary::-webkit-details-marker {display:none}
+.lf .lf-modal #lf-title-history>summary::after,
+.lf .lf-modal .lf-compact-community>summary::after,
+.lf .lf-modal .lf-personal-more>summary::after {
+  content:""; width:7px; height:7px; flex:0 0 7px; margin-left:auto;
+  border-right:2px solid #b99ae5; border-bottom:2px solid #b99ae5; transform:rotate(45deg);
+}
+.lf .lf-modal #lf-title-history[open]>summary::after,
+.lf .lf-modal .lf-compact-community[open]>summary::after,
+.lf .lf-modal .lf-personal-more[open]>summary::after {transform:rotate(225deg)}
+.lf .lf-modal #lf-title-history>summary>svg,
+.lf .lf-modal .lf-compact-community>summary>svg,
+.lf .lf-modal .lf-personal-activity>h3>svg {width:18px;height:18px;flex:0 0 18px;color:#bd9be9}
+.lf .lf-modal .lf-compact-community>summary>span {min-width:0;flex:1}
+.lf .lf-modal .lf-compact-community>summary small {display:block;font-size:12px;font-weight:400;color:#b9a9ce}
+.lf .lf-modal .lf-personal-activity>h3 {display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:16px}
+.lf .lf-modal .lf-personal-activity>.lf-personal-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lf .lf-modal .lf-personal-grid>div {min-width:0;gap:4px;overflow-wrap:anywhere}
+.lf .lf-modal .lf-personal-grid>div:nth-child(-n+2) {padding:10px;background:#171321;border-radius:9px}
+.lf .lf-modal .lf-personal-grid>div:nth-child(-n+2)>strong {font-size:17px}
+.lf .lf-modal .lf-personal-grid>div:nth-child(n+3) {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0}
+.lf .lf-modal .lf-personal-grid>div:nth-child(n+3)>strong {text-align:right;font-size:13px}
+.lf .lf-modal .lf-personal-grid small {font-size:12px;line-height:1.4}
+.lf .lf-modal .lf-personal-more {margin:6px 0 0;border-top:1px solid #b99ae526}
+.lf .lf-modal .lf-personal-more>summary {font-size:13px;color:#d4c4e5}
+
+/* Minimal title metadata, without individual pill borders. */
+.lf .lf-modal .lf-detail-heading .lf-meta-clean,.lf .lf-modal .lf-detail-heading .lf-meta-status {display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0;font-size:13px;line-height:1.5;color:#e0d5ee}
+.lf .lf-modal .lf-meta-clean span:first-child {color:#e9c47b}
+.lf .lf-modal .lf-meta-genres {font-size:13px;color:#bbaacb;line-height:1.5;overflow-wrap:anywhere}
+.lf .lf-modal .lf-meta-status .lf-last-platform {margin:0;min-width:0;font-size:13px}
+.lf .lf-modal .lf-meta-more {margin-top:8px;font-size:13px;color:#cbb9df;overflow-wrap:anywhere}
+.lf .lf-modal .lf-meta-more>summary {cursor:pointer;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.lf .lf-modal .lf-meta-more>summary::after {content:'⌄';margin-left:4px}
+.lf .lf-modal .lf-meta-more>summary::-webkit-details-marker {display:none}
+.lf .lf-modal .lf-meta-more>div {margin:5px 0}
+/* Keep the slide and its controls inside one consistent rounded border. */
+.lf .lf-main[data-section="Início"] .lf-hero {
+  box-sizing:border-box; border-radius:20px; overflow:hidden; isolation:isolate;
+  contain:none; clip-path:none; background-clip:padding-box;
+  background-origin:padding-box; background-size:cover; background-repeat:no-repeat;
+  min-width:0; max-width:100%;
+}
+@media (max-width:768px), (max-width:1024px) and (pointer:coarse) and (orientation:portrait) {
+  .lf .lf-main[data-section="Início"] .lf-hero {
+    padding:20px 16px 12px; min-height:280px; gap:12px;
+  }
+  .lf .lf-main[data-section="Início"] .lf-hero > div:first-child {min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls {
+    box-sizing:border-box; align-self:center; flex:0 0 auto; width:100%; max-width:260px;
+    margin:0 auto; padding:0; gap:4px; background:transparent; border:0; border-radius:0;
+    justify-content:center; overflow:visible;
+  }
+  .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls > button {flex:0 0 44px; background:#100919a6; border:0}
+  .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls .lf-hero-indicators {flex:0 1 144px; justify-content:center}
+  .lf .lf-main[data-section="Início"] .lf-hero .lf-hero-controls .lf-hero-indicators > button {flex:1 1 18px; max-width:18px; min-width:0}
+}
+
+/* One rounded clipping boundary for the banner, without competing clip masks. */
+.lf .lf-main[data-section="Início"] .lf-hero {
+  overflow:hidden; border:1px solid #514064; border-radius:20px;
+  background-clip:padding-box; background-origin:padding-box;
+  box-shadow:none; flex-shrink:0; transition:none; animation:none;
+  transform:none; filter:none;
+}
+/* Direction is metadata, not a separate card. Remove the orphan header divider. */
+.lf .lf-modal .lf-detail {border-bottom:0;}
+.lf .lf-modal .lf-detail-copy > .lf-director {
+  margin:0; padding:0; background:none; border:0; border-radius:0;
+  box-shadow:none; color:#cbb9df; font-size:13px; line-height:1.5;
+  max-width:100%; overflow-wrap:anywhere;
+}
+
+/* Paint artwork and border on the same box; no separate clipping layer. */
+.lf .lf-main[data-section="Início"] .lf-hero {
+  position:relative; isolation:auto; overflow:hidden; border-radius:20px;
+  border:1px solid #514064; background-color:#191320;
+  background-origin:padding-box; background-clip:padding-box;
+  background-size:cover; background-position:center 35%; background-repeat:no-repeat;
+  box-shadow:none; clip-path:none; transform:none;
+}
+.lf .lf-main[data-section="Início"] .lf-hero > .lf-hero-content {
+  position:relative; width:100%; min-width:0; max-width:none;
+  display:flex; flex-direction:column; gap:12px;
+}
+.lf-hero-copy {min-width:0; width:100%; max-width:560px;}
+
+/* Single contour, without a second inset outline. */
+.lf .lf-main[data-section="Início"] .lf-hero {
+  border:1px solid #514064; border-radius:20px;
+  background-origin:border-box; background-clip:border-box;
+  overflow:hidden; isolation:isolate; box-shadow:none;
+}
+.lf .lf-main[data-section="Início"] .lf-hero::after { content:none; }
+/* Shared shell: include gutters in the viewport width and space every tab
+   from the account header. Keep scrolling local to horizontal shelves. */
+.lf, .lf.lf-collapsed {
+  box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0;
+  margin-inline: 0; padding: 16px 16px 16px;
+}
+.lf > .lf-main[data-section] {
+  box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0;
+  padding: 0 0 24px; align-self: start;
+}
+.lf > .lf-main[data-section] > :not(.lf-overlay):not(.lf-review-overlay) {
+  min-width: 0; max-width: 100%;
+}
+.lf .lf-main .lf-shelf, .lf .lf-main .lf-continue,
+.lf .lf-main .lf-shelf .lf-grid, .lf .lf-main .lf-continue-grid,
+.lf .lf-main .lf-home-collection {
+  min-width: 0; max-width: 100%; box-sizing: border-box;
+}
+.lf .lf-main .lf-shelf .lf-grid, .lf .lf-main .lf-continue-grid,
+.lf .lf-main .lf-home-collection { overflow-x: auto; }
+@media (max-width: 760px) {
+  .lf, .lf.lf-collapsed { padding: 12px 12px 12px; margin-inline: 0; }
+}
+
+/* Mobile polish — keep the corrected global background and desktop untouched. */
+@media (max-width:760px) {
+  .lf-accountbar { box-sizing:border-box; margin:0 0 0; padding:6px 12px 8px; gap:4px 8px; border-radius:0; background:#170e23; }
+  .lf-accountbar .lf-header-logo img { width:100px; height:38px; }
+  .lf-accountbar button.lf-mini-activity { box-sizing:border-box; min-height:44px; padding:6px 0 2px; gap:5px; border-top:1px solid #b99ae51c; background:transparent; box-shadow:none; }
+  .lf-accountbar .lf-mini-label { font-size:10px; letter-spacing:.04em; padding-inline:4px; }
+  .lf-accountbar .lf-mini-metrics { gap:6px; }
+  .lf-accountbar .lf-mini-metric { justify-content:center; gap:6px; }
+  .lf-accountbar .lf-mini-metric+.lf-mini-metric { border-left:0; padding-left:0; }
+  .lf-accountbar .lf-mini-metric strong { font-size:17px; }
+  .lf-accountbar .lf-mini-metric small { font-size:11px; }
+  .lf, .lf.lf-collapsed { padding:10px 12px 12px; }
+  .lf > .lf-main[data-section] { padding:0 0 24px; }
+  .lf .lf-main[data-section="Início"] .lf-hero { border-radius:16px; padding:16px 14px 8px; gap:8px; }
+  .lf .lf-main[data-section="Início"] .lf-hero > .lf-hero-content { gap:8px; }
+  .lf .lf-main[data-section="Início"] .lf-hero h2 { font-size:clamp(23px,6.5vw,30px); line-height:1.15; }
+  .lf .lf-main[data-section="Início"] .lf-heading h2 { font-size:18px; line-height:1.3; }
+  .lf .lf-main[data-section="Início"] .lf-home-collection { gap:10px; }
+}
+
+/* Title details: overlay above the sticky account header, bounded by viewport. */
+.lf .lf-overlay:has(> .lf-modal) {
+  z-index: 900;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+.lf .lf-overlay > .lf-modal {
+  box-sizing: border-box;
+  width: min(100%, 1000px);
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  max-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.lf .lf-modal > .lf-close { top: 14px; right: 14px; z-index: 7; }
+.lf .lf-modal > .lf-title-actions { top: 14px; right: 64px; z-index: 6; margin: 0; }
+.lf .lf-modal > .lf-title-actions .lf-title-actions-body { max-height: min(55dvh, 420px); }
+.lf .lf-modal .lf-detail-copy { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 761px) {
+  .lf .lf-modal .lf-detail { align-items: flex-start; padding-top: 64px; }
+  .lf .lf-modal .lf-detail-heading h2 { font-size: clamp(24px, 3vw, 38px); line-height: 1.18; }
+}
+@media (max-width: 760px) {
+  .lf .lf-overlay:has(> .lf-modal) {
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+  .lf .lf-overlay > .lf-modal { width: 100%; height: 100%; border-radius: 14px; padding: 14px; }
+  .lf .lf-modal .lf-detail { padding-top: 60px; }
+  .lf .lf-modal > .lf-close { right: 12px; }
+  .lf .lf-modal > .lf-title-actions { right: 64px; }
+}

@@ -10,3 +10,55 @@
 /* 5.6.4 unified workspace */
 .lf-admin-overlay .la-nav-group{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.la-nav-group>small{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#aaa4b5;padding:8px 12px 3px}.lf-admin-overlay .la-content section{width:auto;max-width:none;max-height:none;overflow:visible;box-shadow:none;box-sizing:border-box}.lf-admin-overlay .la-content .lai-panel,.lf-admin-overlay .la-content .lai-kpi{background:#19171f;border:1px solid var(--la-line);border-radius:12px;padding:16px}.lf-admin-overlay .la-content .la-intelligence{width:100%;min-width:0;gap:12px}.lai-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}.lai-header{justify-content:flex-end}.la-subnav{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--la-line);padding-bottom:12px;margin-bottom:18px}.lf-admin-overlay .la-content .la-subnav button{background:transparent;border-color:transparent}.lf-admin-overlay .la-content .la-subnav button[aria-pressed=true]{background:#a78bfa18;color:#dfd0ff;border-color:#a78bfa35}.la-compliance{display:grid;gap:14px}.la-backup-card{background:var(--la-surface);border:1px solid var(--la-line);border-radius:12px;padding:18px}.la-backup-card h3{margin:0 0 8px}.la-backup-card p{color:var(--la-muted);font-size:13px}.lf-admin-overlay .la-content .lf-toggle{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}.lf-toggle span{flex:1}.lf-toggle span small{display:block;color:var(--la-muted);margin-top:5px}.lf-admin-overlay .la-content .lf-toggle input{appearance:none;width:42px;height:24px;border-radius:20px;background:#494550;position:relative;cursor:pointer;margin:0}.lf-admin-overlay .la-content .lf-toggle input:checked{background:#8b5cf6}.lf-toggle input:after{content:'';position:absolute;width:18px;height:18px;top:3px;left:3px;background:white;border-radius:50%;transition:transform .15s}.lf-toggle input:checked:after{transform:translateX(18px)}.lf-toggle input:disabled{opacity:.5;cursor:wait}.lf-admin-overlay .la-content .lf-public-admin{padding:16px;border-radius:12px;background:var(--la-surface);border:1px solid var(--la-line)}.lf-admin-overlay .la-content .lf-support-intro{padding:0;margin-bottom:12px}.lf-admin-overlay .la-content .lf-support-stats{grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:8px}.lf-admin-overlay .la-content .lf-support-empty{padding:24px 12px}.lf-admin-overlay .la-content .lf-support-layout{min-width:0}.lf-admin-overlay .la-content .lf-user-card details{padding:8px 12px}.lf-admin-overlay .la-content .lf-user-card p{font-size:13px;color:var(--la-muted)}
 @media(max-width:760px){.lf-admin-overlay .la-nav-group{display:flex;flex-direction:row;flex-shrink:0;margin:0}.la-nav-group>small{display:none}.lf-admin-overlay .la-content .lai-panel,.lf-admin-overlay .la-content .lai-kpi{padding:12px}.lf-admin-overlay .la-content .lai-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* LuckAdmin: mobile workspace, scoped to the administrative overlay. */
+@media (max-width: 760px) {
+  .lf-auth-overlay.lf-admin-overlay { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); padding: 0; place-items: stretch; box-sizing: border-box; }
+  .lf-auth-overlay.lf-admin-overlay > section { width: 100%; min-width: 0; max-width: 100%; height: 100dvh; max-height: 100dvh; padding: 0; margin: 0; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; border: 0; border-radius: 0; }
+  .lf-admin-overlay .la-workspace { display: block; width: 100%; min-width: 0; max-width: 100%; }
+  .lf-admin-overlay .la-head { padding: max(12px, env(safe-area-inset-top)) 14px 12px; gap: 8px; }
+  .lf-admin-overlay .la-head > div { min-width: 0; }
+  .lf-admin-overlay .la-head h2 { font-size: 24px; }
+  .lf-admin-overlay .la-head button { flex: 0 0 44px; padding: 0; }
+  .lf-admin-overlay .la-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 9px 12px; width: 100%; box-sizing: border-box; overflow: visible; }
+  .lf-admin-overlay .la-nav-group { display: contents; }
+  .lf-admin-overlay .la-nav button { width: 100%; min-width: 0; min-height: 44px; padding: 7px 8px; gap: 7px; font-size: 11px; line-height: 1.25; white-space: normal; background: #ffffff05; }
+  .lf-admin-overlay .la-nav button span { min-width: 0; overflow-wrap: anywhere; }
+  .lf-admin-overlay .la-nav button svg { width: 17px; height: 17px; }
+  .lf-admin-overlay .la-nav button[aria-pressed=true] { background: #a78bfa20; box-shadow: inset 0 0 0 1px #a78bfa55; }
+  .lf-admin-overlay .la-content { width: 100%; max-width: 100%; min-width: 0; padding: 14px 12px max(24px, env(safe-area-inset-bottom)); box-sizing: border-box; overflow-wrap: anywhere; }
+  .lf-admin-overlay .la-section-head { gap: 10px; margin-bottom: 14px; }
+  .lf-admin-overlay .la-section-head > div { min-width: 0; }
+  .lf-admin-overlay .la-section-icon { width: 38px; height: 38px; }
+  .lf-admin-overlay .la-section-head p { font-size: 12px; line-height: 1.4; }
+  .lf-admin-overlay .la-content .lf-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lf-admin-overlay .la-content .lf-admin-grid > div { margin: 0; padding: 11px 12px; min-width: 0; }
+  .lf-admin-overlay .la-content .lf-admin-grid strong { font-size: 25px; }
+  .lf-admin-overlay .la-content .lf-admin-grid small { font-size: 11px; }
+  .lf-admin-overlay .la-content .lf-user-card { margin: 8px 0; padding: 11px; min-width: 0; }
+  .lf-admin-overlay .la-content .la-shortcuts { gap: 7px; margin: 14px 0; }
+  .lf-admin-overlay .la-content .la-shortcuts button { min-height: 44px; padding: 9px 12px; }
+  .lf-admin-overlay .la-content .la-filter, .lf-admin-overlay .la-content .lai-panels { grid-template-columns: minmax(0, 1fr); }
+  .lf-admin-overlay .la-content .la-subnav { gap: 6px; margin-bottom: 12px; }
+  .lf-admin-overlay .la-content .la-subnav button { flex: 1 1 120px; white-space: normal; min-width: 0; }
+  .lf-admin-overlay .la-content form, .lf-admin-overlay .la-content section { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .lf-admin-overlay .la-content table { max-width: 100%; overflow-x: auto; }
+  .lf-admin-overlay .la-content .la-invite-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lf-admin-overlay .la-content .la-invite-stats > div { min-width: 0; padding: 10px; }
+}
+
+/* Compact administrative typography and spacing on mobile. */
+@media (max-width:760px) {
+ .lf-admin-overlay .la-content {font-size:13px;line-height:1.45;padding:12px 10px max(20px,env(safe-area-inset-bottom));}
+ .lf-admin-overlay .la-content h2 {font-size:20px;line-height:1.25;}
+ .lf-admin-overlay .la-content h3 {font-size:16px;line-height:1.3;}
+ .lf-admin-overlay .la-content p {font-size:13px;line-height:1.45;}
+ .lf-admin-overlay .la-content small {font-size:11px;line-height:1.4;}
+ .lf-admin-overlay .la-content button {font-size:12px;min-height:44px;padding:8px 10px;line-height:1.25;}
+ .lf-admin-overlay .la-content .lf-admin-grid strong {font-size:23px;}
+ .lf-admin-overlay .la-content .lf-user-card,.lf-admin-overlay .la-content .lai-panel,.lf-admin-overlay .la-content .lai-kpi,.lf-admin-overlay .la-content .la-backup-card {padding:10px;border-radius:10px;}
+}
+/* Patch 03 — administrative workspace */
+.lf-auth-overlay.lf-admin-overlay{padding:0;background:#0c0b11}.lf-admin-overlay>section{width:100%;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0;background:#101017;--la-surface:#191923;--la-line:#ffffff12;--la-muted:#a5a2b3}.lf-admin-overlay .la-head{position:sticky;top:0;z-index:3;background:#15151e;padding:20px 32px}.la-workspace{grid-template-columns:240px minmax(0,1fr)}.lf-admin-overlay .la-nav{top:100px;padding:22px 16px}.lf-admin-overlay .la-content{padding:32px clamp(20px,4vw,64px);min-height:calc(100dvh - 100px)}.la-content .lf-admin-grid>div{border-radius:16px;padding:22px;background:linear-gradient(145deg,#20202c,#171720)}.la-content .lf-admin-grid strong{font-size:34px}.la-notify{display:grid;gap:18px}.la-notify>section{padding:22px;border:1px solid var(--la-line);border-radius:16px;background:var(--la-surface)}.la-notify form{display:grid;gap:12px}.la-notify label{display:grid;gap:6px;margin:8px 0}.la-notify label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px}.la-notify textarea{min-height:90px;background:#11111a;color:#fff;border:1px solid #ffffff20;border-radius:10px;padding:12px}.la-notify select{width:100%}@media(max-width:760px){.la-workspace{grid-template-columns:1fr}.lf-admin-overlay .la-nav{position:static;display:flex;flex-direction:row;overflow-x:auto;padding:8px}.la-nav-group{flex-shrink:0}.lf-admin-overlay .la-content{padding:16px}.lf-admin-overlay .la-head{padding:12px 16px}.la-notify>section{padding:14px}}
+/* 03.3 notification workspace */
+.la-notify .la-notify-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.la-notify-head h2{margin:5px 0;font-size:clamp(22px,3vw,32px)}.la-notify-head p{margin:0;color:#aaa4b8}.la-notify-head small{letter-spacing:.12em;color:#b69ae4}.la-notify .la-notify-head button,.la-notify>button{width:auto;justify-self:start}.la-notify-compose{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}.la-notify-preview{padding:18px;border:1px solid #ffffff18;border-radius:16px;background:#15131e;min-width:0}.la-preview-tabs{display:flex;gap:8px;margin-bottom:18px}.la-notify .la-preview-tabs button{width:auto;flex:1}.la-preview-tabs button[aria-pressed=true]{background:#583b80;color:white}.la-preview-phone{display:grid;gap:8px;padding:20px;border-radius:18px;background:#352b48;overflow-wrap:anywhere}.la-preview-phone.android{background:#25252e;border-radius:10px}.la-preview-phone p{margin:0}.la-notify section h3{margin-top:0}.la-notify form>button{width:auto;justify-self:start}.la-notify section label:has(input[type=checkbox]){padding:12px;border:1px solid #ffffff12;border-radius:10px}.la-notify section label:has(input[type=checkbox]) input{width:auto}@media(max-width:850px){.la-notify-compose{grid-template-columns:1fr}}

@@ -1,8 +1,8 @@
 /* LuckFlix Cinematic Theme — visual only; no layout or interaction changes. */
 :root { --lf-cinema-bg:#0d0815; --lf-cinema-line:#583477; --lf-cinema-text:#f5f0ff; }
 html body { background:#0d0815; }
-.lf { --accent:#c084fc; --muted:#b9a9cc; --line:#49305e; color:var(--lf-cinema-text); background:#0d0815; }
-.lf .lf-main,.lf .lf-main[data-section="Início"] { background:radial-gradient(ellipse at 100% 0%,#39105c66,transparent 42%),radial-gradient(ellipse at 65% 100%,#290b4566,transparent 45%),#0d0815; --home-line:#54316b; }
+.lf { --accent:#c084fc; --muted:#b9a9cc; --line:#49305e; color:var(--lf-cinema-text); background:radial-gradient(ellipse at 100% 0%,#39105c66,transparent 42%),radial-gradient(ellipse at 65% 100%,#290b4566,transparent 45%),#0d0815; }
+.lf .lf-main,.lf .lf-main[data-section="Início"] { background:transparent; --home-line:#54316b; }
 .lf .lf-side { background:radial-gradient(ellipse 135% 32% at 0% 106%,#7e16c755,transparent 85%),linear-gradient(160deg,#1b1029,#100919 72%); border-color:#4c2a65; }
 /* Static curved light streak, drawn with CSS; never intercepts taps. */
 .lf .lf-side::after { content:""; position:absolute; bottom:0; left:0; width:100%; height:95px; pointer-events:none; background:radial-gradient(ellipse 125% 105% at -15% -12%,transparent 72%,#9b25e955 76%,#d84cff 78%,#8b16df55 80%,transparent 88%); opacity:.75; }
@@ -21,7 +21,7 @@ html body { background:#0d0815; }
 .lf .lf-modal,.lf .lf-title-actions-body { border-color:#69408b; }
 .lf .lf-mobile-menu { background:linear-gradient(110deg,#28143b,#160e22); border-color:#69408b; }
 .lf .lf-premium-footer { border-color:#4b2a64; background:radial-gradient(ellipse at 50% 100%,#42126866,transparent 75%),#110b1b; }
-@media(max-width:760px) { .lf .lf-side::after { display:none; } .lf .lf-hero { box-shadow:0 7px 18px #9c22e329; } .lf .lf-main,.lf .lf-main[data-section="Início"] { background:radial-gradient(ellipse at 100% 0%,#39105c44,transparent 35%),#0d0815; } }
+@media(max-width:760px) { .lf .lf-side::after { display:none; } .lf .lf-hero { box-shadow:0 7px 18px #9c22e329; } .lf .lf-main,.lf .lf-main[data-section="Início"] { background:transparent; } }
 /* Destaques e coleção compacta */
 .lf .lf-hero { position:relative; touch-action:pan-y; padding-bottom:64px; }
 .lf .lf-hero .lf-hero-controls { position:absolute; bottom:12px; right:14px; display:flex; align-items:center; gap:8px; width:auto; max-width:none; z-index:3; }
