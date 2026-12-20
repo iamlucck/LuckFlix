@@ -8,7 +8,7 @@ type Recent={id:number;name:string;poster:string|null;type:string};
 type Data={name:string;username:string;shared:boolean;platforms:{name:string}[];recent:Recent[]};
 let logosRequest:Promise<Record<string,string>>|undefined;
 function logos(){return logosRequest??=(accountFetch('/api/tmdb/providers').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>{logosRequest=undefined;return {}}));}
-const aliases:Record<string,string>={'apple tv':'Apple TV','apple tv+':'Apple TV','max':'Max','hbo max':'Max','netflix':'Netflix','disney+':'Disney+','prime video':'Prime Video','globoplay':'Globoplay'};
+const aliases:Record<string,string>={'apple tv':'Apple TV','apple tv+':'Apple TV','max':'Max','hbo max':'Max','netflix':'Netflix','disney+':'Disney+','prime video':'Prime Video','globoplay':'Globoplay','crunchyroll':'Crunchyroll'};
 export default function ProfilePopup({account,username,name,avatar=false,avataricon,avatarcolor,memberbadge,onTitle}:{account?:string;username?:string;name:string;avatar?:boolean;onTitle?:(t:Recent)=>void}&AvatarFields){
  const ref=useRef<HTMLDialogElement>(null),request=useRef(0),trigger=useRef<HTMLButtonElement>(null),label=useId();
  const [data,D]=useState<Data|null>(null),[error,E]=useState(''),[icons,I]=useState<Record<string,string>>({});

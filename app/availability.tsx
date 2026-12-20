@@ -2,7 +2,7 @@
 import { accountFetch, accountStorage } from "./account-client";
 import {useEffect,useRef,useState} from 'react';
 type Provider={name:string;logo:string|null};
-const groups=[['Apple TV','Apple TV+','Apple TV Plus'],['Netflix','Netflix Standard with Ads','Netflix Basic with Ads'],['Prime Video','Amazon Prime Video','Prime Video with Ads','Amazon Prime Video with Ads'],['Globoplay','Globo Play'],['Disney+','Disney Plus','Disney+ with Ads','Disney Plus with Ads'],['Max','HBO Max','Max with Ads','HBO Max with Ads']];
+const groups=[['Apple TV','Apple TV+','Apple TV Plus'],['Netflix','Netflix Standard with Ads','Netflix Basic with Ads'],['Prime Video','Amazon Prime Video','Prime Video with Ads','Amazon Prime Video with Ads'],['Globoplay','Globo Play'],['Disney+','Disney Plus','Disney+ with Ads','Disney Plus with Ads'],['Max','HBO Max','Max with Ads','HBO Max with Ads'],['Crunchyroll'] ];
 function normalizeProviders(items:Provider[]):Provider[]{return groups.flatMap(([name,...aliases])=>{const matches=[name,...aliases].flatMap(alias=>items.filter(p=>p.name.trim().toLowerCase()===alias.toLowerCase()));return matches.length?[{name,logo:matches.find(p=>p.logo)?.logo??null}]:[];});}
 const cache=new Map<string,Promise<Provider[]>>();
 let active=0;const queue:(()=>void)[]=[];

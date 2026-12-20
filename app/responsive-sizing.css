@@ -251,3 +251,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .lf .lf-modal > .lf-close { right: 12px; }
   .lf .lf-modal > .lf-title-actions { right: 64px; }
 }
+/* Uniform home carousel: same border-box for every slide. */
+.lf .lf-main[data-section="Início"] .lf-hero{box-sizing:border-box;height:clamp(340px,32vw,440px);min-height:0;max-height:none;display:flex;align-items:center;}
+.lf .lf-main[data-section="Início"] .lf-hero h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.lf .lf-main[data-section="Início"] .lf-hero p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}
+@media(max-width:700px){.lf .lf-main[data-section="Início"] .lf-hero{height:350px;min-height:0;padding:16px 14px 12px;}.lf .lf-main[data-section="Início"] .lf-hero p{-webkit-line-clamp:2;}.lf .lf-main[data-section="Início"] .lf-hero .lf-update-actions{gap:6px;}}

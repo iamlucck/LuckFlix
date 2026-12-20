@@ -1,3 +1,4 @@
+import { isAnimeMetadata, type AnimeMetadata } from "./anime";
 export type MediaType = "MOVIE" | "SERIES";
 export class TmdbError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -16,10 +17,10 @@ export async function tmdb(path: string, params: Record<string, string> = {}) {
   if (!response.ok) throw new TmdbError(response.status === 404 ? 404 : response.status === 429 ? 429 : 502, `TMDB retornou HTTP ${response.status}. Verifique a configuracao ou tente novamente.`);
   return response.json();
 }
-type TmdbTitle = { id: number; title?: string; name?: string; original_title?: string; original_name?: string; release_date?: string; first_air_date?: string; overview?: string; poster_path?: string; backdrop_path?: string; runtime?: number; episode_run_time?: number[] };
+type TmdbTitle = AnimeMetadata & { id: number; title?: string; name?: string; original_title?: string; original_name?: string; release_date?: string; first_air_date?: string; overview?: string; poster_path?: string; backdrop_path?: string; runtime?: number; episode_run_time?: number[] };
 export function mapTitle(item: TmdbTitle, type: MediaType) {
   const date = type === "MOVIE" ? item.release_date : item.first_air_date;
   const year = date ? Number(date.slice(0, 4)) : null;
   const runtime = type === "MOVIE" ? item.runtime : item.episode_run_time?.[0];
-  return { tmdbId: item.id, type, name: item.title || item.name || item.original_title || item.original_name || "Sem titulo", originalName: item.original_title || item.original_name || null, releaseYear: year && Number.isInteger(year) ? year : null, synopsis: item.overview || null, posterPath: item.poster_path || null, backdropPath: item.backdrop_path || null, runtime: runtime && runtime > 0 ? runtime : null };
+  return { tmdbId: item.id, type, isAnime: type === "SERIES" ? isAnimeMetadata(item) : false, name: item.title || item.name || item.original_title || item.original_name || "Sem titulo", originalName: item.original_title || item.original_name || null, releaseYear: year && Number.isInteger(year) ? year : null, synopsis: item.overview || null, posterPath: item.poster_path || null, backdropPath: item.backdrop_path || null, runtime: runtime && runtime > 0 ? runtime : null };
 }

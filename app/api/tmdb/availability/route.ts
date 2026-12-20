@@ -2,6 +2,7 @@ import { protect } from "@/lib/auth";
 import { NextResponse } from 'next/server';
 import { tmdb } from '@/lib/tmdb';
 const services = [
+ {name:"Crunchyroll", aliases:["crunchyroll"]},
  {name:'Apple TV', aliases:['apple tv','apple tv+','apple tv plus']},
  {name:'Netflix', aliases:['netflix','netflix standard with ads','netflix basic with ads']},
  {name:'Prime Video', aliases:['amazon prime video','prime video','amazon prime video with ads','prime video with ads']},

@@ -31,3 +31,4 @@
  .lf .lf-news .lf-news-copy strong {font-size:13px;}
  .lf .lf-news .lf-news-copy > span {font-size:11px;}
 }
+.lf .lf-main[data-section="Início"] .lf-update-hero{background-color:#21132f;background-position:center;background-size:cover}.lf .lf-update-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lf .lf-update-actions button{min-height:44px;max-width:100%;white-space:normal}.lf .lf-update-actions button:not(.lf-primary){background:#21172dcc;border:1px solid #a68ac766;color:#eee4ff;border-radius:9px;padding:8px 12px}@media(max-width:600px){.lf .lf-update-actions{gap:6px}.lf .lf-update-actions button{font-size:12px;padding:8px 10px}.lf .lf-update-hero .lf-hero-copy p{font-size:13px;line-height:1.4}}
