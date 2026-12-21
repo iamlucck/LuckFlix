@@ -6,6 +6,7 @@ import "./patch-notes.css";
 
 export const currentVersion = `Beta ${manifest.version.split("-")[0]}`;
 const releases = [
+ {version:"1.5.1",title:"Fix Patch — Central de Notificações",groups:[{label:"Melhorias",items:["Maior espaçamento e organização dos cartões de notificações."]},{label:"Correções",items:["Marcação automática das notificações como lidas ao abrir a central.","Ajuste na operação de limpar todas as notificações e na recuperação de falhas de salvamento."]}]},
  {version:"1.5.0",title:"Universo Anime + Busca Inteligente",groups:[{label:"Novidades",items:["Busca rápida transparente e página dedicada com capas, fotografias, filtros e filmografias.","Notificações Beta com identificação de curtidas, comentários, respostas e menções.","Notificações push para novas respostas e atualizações de chamados no Fale com o Luck."]},{label:"Melhorias",items:["Remoção do Descubra em Novelas e Animes.","Interface de busca adaptada ao mobile e desktop.","Em Alta com recomendações personalizadas e filtros por categoria.","Carrossel e comunicados da página inicial com visual refinado."]},{label:"Correções",items:["Ajustes de classificação de animes e dimensionamento dos destaques.","Ajustes de estabilidade e carregamento."]}]},
  {
   "version": "1.4.0",
