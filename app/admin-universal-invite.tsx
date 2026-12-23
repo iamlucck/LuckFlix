@@ -1,20 +1,24 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useState,useSyncExternalStore} from 'react';
 import './admin-universal-invite.css';
 type Link={id:string;publiccode:string|null;enabled:boolean;createdat:string;visits:string;registrations:number};
 type User={id:string;username:string;displayname:string;createdat:string;lastlogin:string|null;active:number;universalinvite:string};
 const date=(v:string|null)=>v?new Date(v).toLocaleString('pt-BR'):'Nunca';
+const subscribeOrigin=()=>()=>{};
+const getOrigin=()=>window.location.origin;
+const serverOrigin=()=>'';
 export default function AdminUniversalInvite(){
- const [code,C]=useState('LUCKFLIX-BETA1'),[links,L]=useState<Link[]>([]),[users,U]=useState<User[]>([]),[error,E]=useState(''),[notice,N]=useState(''),[busy,B]=useState(false),[loaded,D]=useState(false),[period,P]=useState('all'),[search,Q]=useState(''),[status,T]=useState('all'),[origin,O]=useState('');
- async function load(){D(false);const r=await fetch('/api/universal-invite',{cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Falha ao consultar relatório');L(d.links);U(d.users);D(true);}
+ const [code,C]=useState('LUCKFLIX-BETA1'),[links,L]=useState<Link[]>([]),[users,U]=useState<User[]>([]),[error,E]=useState(''),[notice,N]=useState(''),[busy,B]=useState(true),[loaded,D]=useState(false),[period,P]=useState('all'),[search,Q]=useState(''),[status,T]=useState('all'),[reportTime,setReportTime]=useState<number|null>(null);
+ async function load(){D(false);const r=await fetch('/api/universal-invite',{cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Falha ao consultar relatório');L(d.links);U(d.users);setReportTime(Date.now());D(true);}
  async function refresh(){B(true);E('');try{await load();}catch(e){E(e instanceof Error?e.message:'Falha ao consultar');}finally{B(false);}}
- useEffect(()=>{O(window.location.origin);void refresh();},[]);
+ const origin=useSyncExternalStore(subscribeOrigin,getOrigin,serverOrigin);
+ useEffect(()=>{let live=true;fetch('/api/universal-invite',{cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error||'Falha ao consultar relatório');return d;}).then(d=>{if(live){L(d.links);U(d.users);setReportTime(Date.now());D(true);}}).catch(e=>{if(live)E(e instanceof Error?e.message:'Falha ao consultar');}).finally(()=>{if(live)B(false);});return()=>{live=false;};},[]);
  const active=links.find(l=>l.enabled),shareUrl=active?.publiccode?`${origin}/?invite=${encodeURIComponent(active.publiccode)}`:'';
  async function act(action:string,id?:string){B(true);E('');N('');try{const r=await fetch('/api/universal-invite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id,code})});const d=await r.json();if(!r.ok)throw Error(d.error||'Falha na operação');await load();N(action==='create'?'Convite disponível.':'Convite revogado.');}catch(e){E(e instanceof Error?e.message:'Falha');}finally{B(false);}}
  async function copy(v:string){try{await navigator.clipboard.writeText(v);N('Copiado!');}catch{E('Não foi possível copiar. Selecione o texto manualmente.');}}
  const visits=links.reduce((n,l)=>n+Number(l.visits),0),enabled=users.filter(u=>u.active).length;
- const filtered=users.filter(u=>(period==='all'||Date.parse(u.createdat)>=Date.now()-Number(period)*86400000)&&(status==='all'||Boolean(u.active)===(status==='enabled'))&&`${u.username} ${u.displayname||''}`.toLowerCase().includes(search.toLowerCase()));
- const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {label:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),n:users.filter(u=>new Date(u.createdat).toDateString()===d.toDateString()).length};});const max=Math.max(1,...days.map(d=>d.n));
+ const filtered=users.filter(u=>(period==='all'||(reportTime!==null&&Date.parse(u.createdat)>=reportTime-Number(period)*86400000))&&(status==='all'||Boolean(u.active)===(status==='enabled'))&&`${u.username} ${u.displayname||''}`.toLowerCase().includes(search.toLowerCase()));
+ const days=Array.from({length:7},(_,i)=>{const d=new Date(reportTime??0);d.setDate(d.getDate()-6+i);return {label:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),n:users.filter(u=>new Date(u.createdat).toDateString()===d.toDateString()).length};});const max=Math.max(1,...days.map(d=>d.n));
  function csv(){const cell=(v:unknown)=>'"'+String(v??'').replace(/^[=+@\-\t\r]/,"'$&").replace(/"/g,'""')+'"';const data=[['Usuário','Nome','Cadastro','Último acesso','Conta ativa','Convite'],...filtered.map(u=>[u.username,u.displayname,u.createdat,u.lastlogin,u.active?'Sim':'Não',links.find(l=>l.id===u.universalinvite)?.publiccode||u.universalinvite])].map(row=>row.map(cell).join(';')).join('\r\n');const href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=href;a.download='luckflix-convite-universal.csv';a.click();URL.revokeObjectURL(href);}
  return <section className="la-invites lu-dashboard"><header className="lu-head"><div><small>LUCKADMIN / EARLY ACCESS</small><h2>Convite universal</h2><p>Gerenciamento e aquisição de usuários</p></div><button disabled={busy} onClick={()=>void refresh()}>Atualizar relatório</button></header>
  {error&&<div className="lu-error" role="alert">{error}</div>}{notice&&<p role="status">{notice}</p>}

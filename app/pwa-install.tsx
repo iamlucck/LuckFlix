@@ -1,22 +1,23 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 type InstallEvent = Event & { prompt(): Promise<void>; userChoice: Promise<{outcome: string}> };
+function subscribeDisplay(callback:()=>void){const media=window.matchMedia("(display-mode: standalone)");media.addEventListener("change",callback);return()=>media.removeEventListener("change",callback);}
+function installedSnapshot(){return window.matchMedia("(display-mode: standalone)").matches || Boolean((navigator as Navigator & {standalone?: boolean}).standalone);}
+const subscribeStatic=()=>()=>{};
+const iosSnapshot=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 export default function PwaInstall() {
-  const [installed,setInstalled] = useState(true);
+  const standalone=useSyncExternalStore(subscribeDisplay,installedSnapshot,()=>true);
+  const [completed,setCompleted]=useState(false);
+  const installed=standalone||completed;
   const [open,setOpen] = useState(false);
-  const [ios,setIos] = useState(false);
+  const ios=useSyncExternalStore(subscribeStatic,iosSnapshot,()=>false);
   const [prompt,setPrompt] = useState<InstallEvent|null>(null);
   useEffect(() => {
-    const media = window.matchMedia("(display-mode: standalone)");
-    const sync = () => setInstalled(media.matches || Boolean((navigator as Navigator & {standalone?: boolean}).standalone));
-    sync();
-    setIos(/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
     const capture = (e: Event) => { e.preventDefault(); setPrompt(e as InstallEvent); };
-    const complete = () => {setInstalled(true); setOpen(false); setPrompt(null);};
+    const complete = () => {setCompleted(true); setOpen(false); setPrompt(null);};
     window.addEventListener("beforeinstallprompt",capture);
     window.addEventListener("appinstalled",complete);
-    media.addEventListener("change",sync);
-    return () => {window.removeEventListener("beforeinstallprompt",capture);window.removeEventListener("appinstalled",complete);media.removeEventListener("change",sync);};
+    return () => {window.removeEventListener("beforeinstallprompt",capture);window.removeEventListener("appinstalled",complete);};
   },[]);
   if (installed) return null;
   async function install() {

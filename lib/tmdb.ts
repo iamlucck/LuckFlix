@@ -24,3 +24,14 @@ export function mapTitle(item: TmdbTitle, type: MediaType) {
   const runtime = type === "MOVIE" ? item.runtime : item.episode_run_time?.[0];
   return { tmdbId: item.id, type, isAnime: type === "SERIES" ? isAnimeMetadata(item) : false, name: item.title || item.name || item.original_title || item.original_name || "Sem titulo", originalName: item.original_title || item.original_name || null, releaseYear: year && Number.isInteger(year) ? year : null, synopsis: item.overview || null, posterPath: item.poster_path || null, backdropPath: item.backdrop_path || null, runtime: runtime && runtime > 0 ? runtime : null };
 }
+
+// O Prisma Title nao possui isAnime; esse metadado e reservado a descoberta/busca.
+export function mapTitleForStorage(item: TmdbTitle, type: MediaType) {
+  const mapped = mapTitle(item, type);
+  return {
+    tmdbId: mapped.tmdbId, type: mapped.type, name: mapped.name,
+    originalName: mapped.originalName, releaseYear: mapped.releaseYear,
+    synopsis: mapped.synopsis, posterPath: mapped.posterPath,
+    backdropPath: mapped.backdropPath, runtime: mapped.runtime,
+  };
+}

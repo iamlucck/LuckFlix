@@ -1,0 +1,108 @@
+node.exe : npm notice run luckflix@1.6.0-beta build
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\[usuario]\AppData\Roaming\n ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run luckflix@1.6.0-beta build:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run prisma generate && next build
+Loaded Prisma config from prisma.config.ts.
+
+Prisma config detected, skipping environment variable loading.
+Prisma schema loaded from prisma\schema.prisma
+
+Ô£ö Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 110ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+Ôû▓ Next.js 16.5.1 (Turbopack)
+- Environments: .env
+Ô£ô Running next.config.ts took 46ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 1324ms
+  Running TypeScript ...
+  Finished TypeScript in 8.3s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/66) ...
+  Generating static pages using 15 workers (16/66) 
+  Generating static pages using 15 workers (32/66) 
+  Generating static pages using 15 workers (49/66) 
+Ô£ô Generating static pages using 15 workers (66/66) in 525ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî Ôùï /
+Ôö£ Ôùï /_not-found
+Ôö£ ãÆ /api/account-data
+Ôö£ ãÆ /api/account-subscriptions
+Ôö£ ãÆ /api/admin-background
+Ôö£ ãÆ /api/admin-bulk
+Ôö£ ãÆ /api/admin-cleanup
+Ôö£ ãÆ /api/admin-compliance
+Ôö£ ãÆ /api/admin-intelligence
+Ôö£ ãÆ /api/admin-invites
+Ôö£ ãÆ /api/admin-metrics
+Ôö£ ãÆ /api/admin-notifications
+Ôö£ ãÆ /api/analytics
+Ôö£ ãÆ /api/analytics/genres
+Ôö£ ãÆ /api/auth
+Ôö£ ãÆ /api/background-import
+Ôö£ ãÆ /api/community
+Ôö£ ãÆ /api/community/activity
+Ôö£ ãÆ /api/community/feed
+Ôö£ ãÆ /api/community/interactions
+Ôö£ ãÆ /api/community/moderation
+Ôö£ ãÆ /api/community/profile
+Ôö£ ãÆ /api/community/ranking
+Ôö£ ãÆ /api/community/recent
+Ôö£ ãÆ /api/community/title
+Ôö£ ãÆ /api/continue-watching
+Ôö£ ãÆ /api/demo
+Ôö£ ãÆ /api/episode-watch
+Ôö£ ãÆ /api/feedback
+Ôö£ ãÆ /api/history
+Ôö£ ãÆ /api/history-import
+Ôö£ ãÆ /api/home-highlights
+Ôö£ ãÆ /api/home-news
+Ôö£ ãÆ /api/import-checkpoint
+Ôö£ ãÆ /api/import-jobs
+Ôö£ ãÆ /api/import-memory
+Ôö£ ãÆ /api/internal/background-import
+Ôö£ ãÆ /api/notifications
+Ôö£ ãÆ /api/platforms
+Ôö£ ãÆ /api/public-contact
+Ôö£ ãÆ /api/push
+Ôö£ ãÆ /api/ratings
+Ôö£ ãÆ /api/series
+Ôö£ ãÆ /api/titles
+Ôö£ ãÆ /api/titles/[id]
+Ôö£ ãÆ /api/tmdb/animes
+Ôö£ ãÆ /api/tmdb/availability
+Ôö£ ãÆ /api/tmdb/catalog
+Ôö£ ãÆ /api/tmdb/cinema
+Ôö£ ãÆ /api/tmdb/details
+Ôö£ ãÆ /api/tmdb/episodes
+Ôö£ ãÆ /api/tmdb/import
+Ôö£ ãÆ /api/tmdb/novelas
+Ôö£ ãÆ /api/tmdb/patch-art
+Ôö£ ãÆ /api/tmdb/popular
+Ôö£ ãÆ /api/tmdb/providers
+Ôö£ ãÆ /api/tmdb/search
+Ôö£ ãÆ /api/tmdb/smart-search
+Ôö£ ãÆ /api/universal-invite
+Ôö£ Ôùï /demo
+Ôö£ Ôùï /demonstracao
+Ôö£ Ôùï /icon.png
+Ôö£ Ôùï /manifest.webmanifest
+Ôö£ Ôùï /privacidade
+Ôöö Ôùï /termos
+
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+

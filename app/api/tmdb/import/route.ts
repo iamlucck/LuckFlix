@@ -1,7 +1,7 @@
 import { protect } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { tmdb, mapTitle, TmdbError } from "@/lib/tmdb";
+import { tmdb, mapTitleForStorage, TmdbError } from "@/lib/tmdb";
 import { z } from "zod";
 
 async function handlePOST(request: NextRequest) {
@@ -11,7 +11,7 @@ async function handlePOST(request: NextRequest) {
   try {
     const existing = await prisma.title.findUnique({ where: { tmdbId_type: { tmdbId, type } } });
     if (existing) return NextResponse.json(existing);
-    const data = mapTitle(await tmdb(`${type === "MOVIE" ? "movie" : "tv"}/${tmdbId}`), type);
+    const data = mapTitleForStorage(await tmdb(`${type === "MOVIE" ? "movie" : "tv"}/${tmdbId}`), type);
     const title = await prisma.title.upsert({ where: { tmdbId_type: { tmdbId, type } }, create: data, update: {} });
     return NextResponse.json(title);
   } catch (error) {

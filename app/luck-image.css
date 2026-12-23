@@ -1,0 +1,2 @@
+/* Intrinsic ratio fallback; existing component-specific CSS takes precedence. */
+:where(img[data-lf-image]) { height: auto; }

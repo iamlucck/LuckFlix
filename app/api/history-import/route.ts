@@ -1,13 +1,13 @@
 import { protect } from "@/lib/auth";
 import { NextRequest,NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { tmdb,mapTitle } from '@/lib/tmdb';
+import { tmdb,mapTitleForStorage } from '@/lib/tmdb';
 import { z } from 'zod';
 const schema=z.object({tmdbId:z.number().int().positive(),type:z.enum(['MOVIE','SERIES']),date:z.string().regex(/^\d{4}-\d{2}-\d{2}$/),platform:z.string().trim().min(1).max(100),season:z.number().int().min(0).optional(),episode:z.number().int().positive().optional()});
 async function handlePOST(req:NextRequest){try{
  const p=schema.parse(await req.json());const date=new Date(p.date+'T00:00:00Z');if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==p.date)throw Error('Data inválida');
  if(p.type==='SERIES'&&(p.season===undefined||p.episode===undefined))throw Error('Informe temporada e episódio');
- const data=mapTitle(await tmdb(`${p.type==='MOVIE'?'movie':'tv'}/${p.tmdbId}`),p.type);
+ const data=mapTitleForStorage(await tmdb(`${p.type==='MOVIE'?'movie':'tv'}/${p.tmdbId}`),p.type);
  const sd=p.type==='SERIES'?await tmdb(`tv/${p.tmdbId}/season/${p.season}`):null;
  const ed=sd?.episodes?.find((e:{episode_number:number})=>e.episode_number===p.episode);if(p.type==='SERIES'&&!ed)throw Error('Episódio não encontrado');
  const duplicate=await prisma.$transaction(async tx=>{

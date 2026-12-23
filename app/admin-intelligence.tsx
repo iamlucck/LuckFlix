@@ -3,9 +3,9 @@ import {useEffect,useState} from 'react';
 import './admin-intelligence.css';
 type Report={data:Record<string,number>;generatedAt:string};
 const groups=[['Usuários',[['Contas','accounts'],['Novos em 7 dias','new7'],['Novos em 30 dias','new30'],['Atividade em 7 dias','active7'],['Atividade em 30 dias','active30'],['Sessões válidas','sessions']]],['Importações',[['Filas aguardando','queued'],['Itens pendentes','pending'],['Itens concluídos','done'],['Itens com falha','failed']]],['Convites',[['Emitidos','invites'],['Utilizados','used'],['Disponíveis','available']]],['Atendimento',[['Chamados abertos','tickets'],['Chamados resolvidos','resolved'],['Contatos abertos','contacts'],['Contatos encerrados','closed']]]] as const;
-export default function AdminIntelligence(){const [report,R]=useState<Report|null>(null),[busy,B]=useState(false),[error,E]=useState('');
+export default function AdminIntelligence(){const [report,R]=useState<Report|null>(null),[busy,B]=useState(true),[error,E]=useState('');
  async function load(){B(true);E('');try{const r=await fetch('/api/admin-intelligence',{cache:'no-store'});if(!r.ok)throw Error();R(await r.json());}catch{E('Não foi possível atualizar os indicadores.');}finally{B(false);}}
- useEffect(()=>{void load()},[]);
+ useEffect(()=>{let active=true;fetch('/api/admin-intelligence',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();return await r.json() as Report;}).then(d=>{if(active)R(d);}).catch(()=>{if(active)E('Não foi possível atualizar os indicadores.');}).finally(()=>{if(active)B(false);});return()=>{active=false;};},[]);
  function download(){if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='luckflix-indicadores.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  const d=report?.data;
  const fmt=(n:number)=>n.toLocaleString('pt-BR');

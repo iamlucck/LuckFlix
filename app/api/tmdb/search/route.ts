@@ -10,7 +10,7 @@ async function handleGET(request: NextRequest) {
   const { query, type, page } = parsed.data;
   try {
     const data = await tmdb(`search/${type === "ALL" ? "multi" : type === "MOVIE" ? "movie" : "tv"}`, { query, page: String(page), include_adult: "false" });
-    let results = (data.results as (Parameters<typeof mapTitle>[0] & { media_type?: string })[]).filter(item => type !== "ALL" || item.media_type === "movie" || item.media_type === "tv").map(item => mapTitle(item, type === "ALL" ? item.media_type === "movie" ? "MOVIE" : "SERIES" : type));
+    const results = (data.results as (Parameters<typeof mapTitle>[0] & { media_type?: string })[]).filter(item => type !== "ALL" || item.media_type === "movie" || item.media_type === "tv").map(item => mapTitle(item, type === "ALL" ? item.media_type === "movie" ? "MOVIE" : "SERIES" : type));
     if (params.get("fuzzy") === "1" && page === 1) {
       const norm = (v:string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\b(?:to|tou)\b/g,"estou").replace(/^eu /,"");
       const q = norm(query);
